@@ -174,8 +174,31 @@
       <div class="co-options" role="radiogroup">
         <label class="co-opt"><input type="radio" name="co-del" value="2" checked><span><i class="fa-solid fa-truck-fast"></i> Envío</span></label>
         <label class="co-opt"><input type="radio" name="co-del" value="1"><span><i class="fa-solid fa-location-dot"></i> Retiro</span></label>
-      </div>`;
+      </div>
+      <div class="co-address" id="co-address-box">
+        <label class="co-label" for="co-address">Dirección de entrega</label>
+        <input id="co-address" class="co-input" type="text" autocomplete="street-address" placeholder="Calle, número, piso/depto y barrio">
+      </div>
+      <p class="co-pickup" id="co-pickup-box" hidden><i class="fa-solid fa-circle-info"></i> Retirás gratis en Devoto o UADE. Coordinamos día y hora por WhatsApp.</p>`;
     btn.parentNode.insertBefore(form, btn);
+
+    // Recordar nombre y dirección para la próxima compra
+    const nameIn = form.querySelector('#co-name');
+    const addrIn = form.querySelector('#co-address');
+    try {
+      nameIn.value = localStorage.getItem('yerbazo_co_name') || '';
+      addrIn.value = localStorage.getItem('yerbazo_co_address') || '';
+    } catch (e) {}
+
+    const addrBox = form.querySelector('#co-address-box');
+    const pickupBox = form.querySelector('#co-pickup-box');
+    const syncDelivery = () => {
+      const envio = (form.querySelector('input[name="co-del"]:checked') || {}).value === '2';
+      addrBox.hidden = !envio;
+      pickupBox.hidden = envio;
+      if (envio) { addrBox.classList.remove('co-in'); void addrBox.offsetWidth; addrBox.classList.add('co-in'); }
+    };
+    form.querySelectorAll('input[name="co-del"]').forEach(r => r.addEventListener('change', syncDelivery));
 
     // Reemplazo el listener original clonando el botón
     const clone = btn.cloneNode(true);
@@ -187,7 +210,17 @@
       if (!name) { nameEl.classList.add('co-error'); nameEl.focus(); showToast('Poné tu nombre para el pedido.'); return; }
       nameEl.classList.remove('co-error');
       const del = (document.querySelector('input[name="co-del"]:checked') || {}).value || '';
-      const answers = [name, del];
+      let delivery = 'Retiro';
+      if (del === '2') {
+        const addrEl = document.getElementById('co-address');
+        const addr = addrEl.value.trim();
+        if (!addr) { addrEl.classList.add('co-error'); addrEl.focus(); showToast('Poné la dirección de entrega.'); return; }
+        addrEl.classList.remove('co-error');
+        delivery = 'Envío a ' + addr;
+        try { localStorage.setItem('yerbazo_co_address', addr); } catch (e) {}
+      }
+      try { localStorage.setItem('yerbazo_co_name', name); } catch (e) {}
+      const answers = [name, delivery];
       const origPrompt = window.prompt;
       const origOpen = window.open;
       window.prompt = () => answers.shift() ?? '';

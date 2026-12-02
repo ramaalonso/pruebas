@@ -312,3 +312,14 @@
 .cart-item .card-qty-pill, .cart-item .qty-control, .cart-item [class*="qty"] { flex-shrink: 0; }
 .cart-item .card-qty-pill { width: auto !important; min-width: 0; gap: 10px; }
 .cart-upsell-card { margin-bottom: 4px; }
+
+/* ---------- Dirección de entrega ---------- */
+.co-address { margin-top: 12px; }
+.co-address[hidden] { display: none; }
+.co-address .co-input { margin-bottom: 0; }
+.co-in { animation: coIn 0.25s ease; }
+@keyframes coIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.co-pickup { margin-top: 10px; font-size: 0.82rem; color: var(--color-text-muted); }
+.co-pickup[hidden] { display: none; }
+.co-pickup i { color: var(--color-secondary); margin-right: 4px; }
+.checkout-form { margin-bottom: 16px; }
