@@ -453,7 +453,7 @@
     addBtn.addEventListener('click', () => {
       if (addBtn.classList.contains('is-added')) { openCartDrawer(); return; }
       addToCart(Number(addBtn.dataset.id), 1);
-      flyToCart(addBtn);
+      flyToCart(addBtn, box.querySelector('.nq-main-body img'));
       markAdded(addBtn, '<span class="nq-check"><i class="fa-solid fa-check"></i></span>¡Agregada! Ver carrito');
     });
     box.querySelectorAll('.nq-alt-add').forEach(b => {
@@ -461,7 +461,7 @@
       b.addEventListener('click', () => {
         if (b.classList.contains('is-added')) { openCartDrawer(); return; }
         addToCart(Number(b.dataset.id), 1);
-        flyToCart(b);
+        flyToCart(b, b.closest('.nq-alt') && b.closest('.nq-alt').querySelector('img'));
         markAdded(b, '<i class="fa-solid fa-check"></i>');
         b.setAttribute('aria-label', 'Agregada. Ver carrito');
       });
@@ -479,28 +479,93 @@
     btn.innerHTML = html;
   }
 
-  function flyToCart(fromEl) {
+  function flyToCart(fromEl, imgEl) {
     const cartBtn = document.getElementById('cart-toggle-btn');
     if (!cartBtn || !fromEl) return;
-    const a = fromEl.getBoundingClientRect();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const src = imgEl && imgEl.currentSrc ? imgEl.currentSrc : (imgEl && imgEl.src);
+    const startEl = (imgEl && imgEl.getBoundingClientRect().width > 0) ? imgEl : fromEl;
+    const a = startEl.getBoundingClientRect();
     const b = cartBtn.getBoundingClientRect();
-    const dot = document.createElement('span');
-    dot.className = 'fly-dot';
-    dot.style.left = (a.left + a.width / 2 - 9) + 'px';
-    dot.style.top = (a.top + a.height / 2 - 9) + 'px';
-    document.body.appendChild(dot);
+    const size = src ? Math.min(90, Math.max(56, a.width * 0.6)) : 18;
+
+    const fly = document.createElement('span');
+    fly.className = src ? 'fly-thumb' : 'fly-dot';
+    if (src) fly.innerHTML = `<img src="${src}" alt="">`;
+    fly.style.width = fly.style.height = size + 'px';
+    fly.style.left = (a.left + a.width / 2 - size / 2) + 'px';
+    fly.style.top = (a.top + a.height / 2 - size / 2) + 'px';
+    document.body.appendChild(fly);
+
     const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
     const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
-    const anim = dot.animate([
-      { transform: 'translate(0,0) scale(1)', opacity: 1 },
-      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(1.1)`, opacity: 1, offset: 0.5 },
-      { transform: `translate(${dx}px, ${dy}px) scale(0.4)`, opacity: 0.6 }
-    ], { duration: 650, easing: 'cubic-bezier(.5,0,.6,1)' });
+    const end = 22 / size;
+    const anim = fly.animate(reduce ? [
+      { opacity: 1 }, { opacity: 0 }
+    ] : [
+      { transform: 'translate(0,0) scale(0.6) rotate(0deg)', opacity: 0 },
+      { transform: 'translate(0,-14px) scale(1.08) rotate(-6deg)', opacity: 1, offset: 0.18 },
+      { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 90}px) scale(0.85) rotate(8deg)`, opacity: 1, offset: 0.55 },
+      { transform: `translate(${dx}px, ${dy}px) scale(${end}) rotate(0deg)`, opacity: 0.85 }
+    ], { duration: reduce ? 200 : 800, easing: 'cubic-bezier(.45,0,.55,1)' });
+
     anim.onfinish = () => {
-      dot.remove();
+      fly.remove();
       cartBtn.classList.remove('cart-bump'); void cartBtn.offsetWidth; cartBtn.classList.add('cart-bump');
+      const badge = document.getElementById('cart-count');
+      if (badge) { badge.classList.remove('badge-pop'); void badge.offsetWidth; badge.classList.add('badge-pop'); }
+      // anillo que se expande desde el carrito
+      const ring = document.createElement('span');
+      ring.className = 'cart-ring';
+      ring.style.left = (b.left + b.width / 2 - 20) + 'px';
+      ring.style.top = (b.top + b.height / 2 - 20) + 'px';
+      document.body.appendChild(ring);
+      // "+1" que sube y se desvanece
+      const plus = document.createElement('span');
+      plus.className = 'cart-plus1';
+      plus.textContent = '+1';
+      plus.style.left = (b.left + b.width / 2 - 10) + 'px';
+      plus.style.top = (b.top + b.height) + 'px';
+      document.body.appendChild(plus);
+      setTimeout(() => { ring.remove(); plus.remove(); }, 900);
     };
   }
+
+  // Animación para todos los "Añadir" del catálogo, "La más pedida" y la ficha
+  let lastAddTrigger = null;
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('button');
+    lastAddTrigger = (btn && /addToCart\(/.test(btn.getAttribute('onclick') || '')) ? btn : null;
+  }, true);
+
+  function visibleImgIn(container) {
+    if (!container) return null;
+    const box = container.getBoundingClientRect();
+    const imgs = [...container.querySelectorAll('img')];
+    return imgs.find(im => { const r = im.getBoundingClientRect(); return r.width > 0 && r.left >= box.left - 2 && r.right <= box.right + 2; }) || imgs[0] || null;
+  }
+
+  const origAddToCart = window.addToCart;
+  window.addToCart = function (id, qty) {
+    const trigger = lastAddTrigger;
+    lastAddTrigger = null;
+    const p = PRODUCTS.find(x => x.id === id);
+    const card = trigger && trigger.closest('.product-item, .bs-card, .modal-card');
+    const img = visibleImgIn(card);
+    const startRect = trigger ? trigger.getBoundingClientRect() : null;
+    origAddToCart.apply(this, arguments);
+    if (!trigger || !p || p.stockStatus === 'sinstock') return;
+    // el botón se reemplaza por el selector de cantidad: lo hacemos aparecer con un rebote
+    const ghost = document.createElement('span');
+    ghost.style.cssText = `position:fixed;left:${startRect.left}px;top:${startRect.top}px;width:${startRect.width}px;height:${startRect.height}px;pointer-events:none;`;
+    document.body.appendChild(ghost);
+    flyToCart(ghost, img);
+    ghost.remove();
+    const scope = card || document;
+    const pill = scope.querySelector(`#action-box-${id} .card-qty-pill`) || (card && card.querySelector('.card-qty-pill'));
+    if (pill) { pill.classList.remove('pill-pop'); void pill.offsetWidth; pill.classList.add('pill-pop'); }
+    if (card) { card.classList.remove('card-glow'); void card.offsetWidth; card.classList.add('card-glow'); }
+  };
 
   // El test original se arma desde el panel; en esta prueba lo reemplaza el nuevo.
   window.syncQuizData = function () {};
