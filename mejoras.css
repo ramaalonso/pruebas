@@ -271,3 +271,22 @@
   .bs-single .bs-card { flex: none; grid-template-columns: 110px 1fr; }
   .bs-single .bs-img img { width: 90px; height: 110px; }
 }
+
+/* ---------- Animación al agregar desde el test ---------- */
+.nq-add, .nq-alt-add { transition: background-color 0.25s ease, color 0.25s ease; }
+.nq-add.is-added { background: #2e9e4f; border-color: #2e9e4f; color: #fff; }
+.nq-alt-add.is-added { background: #2e9e4f; }
+.nq-pop { animation: nqPop 0.45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes nqPop { 0% { transform: scale(1); } 35% { transform: scale(0.9); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.nq-alt-add.nq-pop i { animation: nqSpin 0.45s ease; }
+@keyframes nqSpin { from { transform: rotate(-90deg) scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.nq-check {
+  display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-right: 8px;
+  border-radius: 50%; background: #fff; color: #2e9e4f; font-size: 0.75rem; animation: nqSpin 0.4s ease 0.1s both;
+}
+.fly-dot {
+  position: fixed; width: 18px; height: 18px; border-radius: 50%; z-index: 3000; pointer-events: none;
+  background: var(--color-secondary); box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.cart-bump { animation: cartBump 0.45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes cartBump { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }

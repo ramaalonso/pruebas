@@ -359,7 +359,7 @@
             <small>${x.pr.why}</small>
             <span class="nq-alt-price">${money(priceOf(p))} · ${sizeLabel}</span>
           </div>
-          <button type="button" class="nq-alt-add" onclick="addToCart(${p.id}, 1)" aria-label="Añadir ${name}"><i class="fa-solid fa-plus"></i></button>
+          <button type="button" class="nq-alt-add" data-id="${p.id}" aria-label="Añadir ${name}"><i class="fa-solid fa-plus"></i></button>
         </div>`;
     }
     const reasons = reasonsFor(x.pr, a);
@@ -410,18 +410,63 @@
         </div>
       </div>`;
     const addBtn = box.querySelector('.nq-add');
+    const ADD_HTML = addBtn.innerHTML;
+    const resetMain = () => { addBtn.classList.remove('is-added', 'nq-pop'); addBtn.innerHTML = ADD_HTML; };
     box.querySelectorAll('.nq-size').forEach(b => b.addEventListener('click', () => {
       box.querySelectorAll('.nq-size').forEach(x => x.classList.toggle('active', x === b));
       addBtn.dataset.id = b.dataset.id;
+      resetMain();
     }));
     addBtn.addEventListener('click', () => {
+      if (addBtn.classList.contains('is-added')) { openCartDrawer(); return; }
       addToCart(Number(addBtn.dataset.id), 1);
-      addBtn.innerHTML = '<i class="fa-solid fa-check" style="margin-right:8px;"></i>¡Listo! Ver carrito';
-      addBtn.onclick = () => openCartDrawer();
+      flyToCart(addBtn);
+      markAdded(addBtn, '<span class="nq-check"><i class="fa-solid fa-check"></i></span>¡Agregada! Ver carrito');
+    });
+    box.querySelectorAll('.nq-alt-add').forEach(b => {
+      b.removeAttribute('onclick');
+      b.addEventListener('click', () => {
+        if (b.classList.contains('is-added')) { openCartDrawer(); return; }
+        addToCart(Number(b.dataset.id), 1);
+        flyToCart(b);
+        markAdded(b, '<i class="fa-solid fa-check"></i>');
+        b.setAttribute('aria-label', 'Agregada. Ver carrito');
+      });
     });
     box.querySelector('[data-act="restart"]').addEventListener('click', () => {
       quiz.step = 0; quiz.answers = {}; renderQuiz(); scrollQuizIntoView();
     });
+  }
+
+  /* Animación de "agregado": el botón cambia con un pop y un puntito vuela al carrito */
+  function markAdded(btn, html) {
+    btn.classList.remove('nq-pop');
+    void btn.offsetWidth; // reinicia la animación
+    btn.classList.add('is-added', 'nq-pop');
+    btn.innerHTML = html;
+  }
+
+  function flyToCart(fromEl) {
+    const cartBtn = document.getElementById('cart-toggle-btn');
+    if (!cartBtn || !fromEl) return;
+    const a = fromEl.getBoundingClientRect();
+    const b = cartBtn.getBoundingClientRect();
+    const dot = document.createElement('span');
+    dot.className = 'fly-dot';
+    dot.style.left = (a.left + a.width / 2 - 9) + 'px';
+    dot.style.top = (a.top + a.height / 2 - 9) + 'px';
+    document.body.appendChild(dot);
+    const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+    const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+    const anim = dot.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(1.1)`, opacity: 1, offset: 0.5 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.4)`, opacity: 0.6 }
+    ], { duration: 650, easing: 'cubic-bezier(.5,0,.6,1)' });
+    anim.onfinish = () => {
+      dot.remove();
+      cartBtn.classList.remove('cart-bump'); void cartBtn.offsetWidth; cartBtn.classList.add('cart-bump');
+    };
   }
 
   // El test original se arma desde el panel; en esta prueba lo reemplaza el nuevo.
