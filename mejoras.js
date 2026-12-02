@@ -515,7 +515,11 @@
       { transform: `translate(${dx}px, ${dy}px) scale(${end}) rotate(0deg)`, opacity: 0.85 }
     ], { duration: reduce ? 200 : 800, easing: 'cubic-bezier(.45,0,.55,1)' });
 
-    anim.onfinish = () => {
+    // Si el teléfono frena las animaciones (modo ahorro), igual se termina a tiempo
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
       fly.remove();
       cartBtn.classList.remove('cart-bump'); void cartBtn.offsetWidth; cartBtn.classList.add('cart-bump');
       const badge = document.getElementById('cart-count');
@@ -535,6 +539,8 @@
       document.body.appendChild(plus);
       setTimeout(() => { ring.remove(); plus.remove(); }, 900);
     };
+    anim.onfinish = finish;
+    setTimeout(finish, (reduce ? 200 : 800) + 120);
   }
 
   // Animación para todos los "Añadir" del catálogo, "La más pedida" y la ficha
