@@ -74,24 +74,29 @@
   const origUpdateCartUI = window.updateCartUI;
   window.updateCartUI = function () {
     origUpdateCartUI.apply(this, arguments);
-    try { localStorage.setItem(CART_KEY, JSON.stringify(cart.map(i => ({ id: i.id, qty: i.qty })))); } catch (e) {}
+    // No guardar hasta haber recuperado el carrito anterior (si no, se pisa con uno vacío al cargar)
+    if (cartRestored) {
+      try { localStorage.setItem(CART_KEY, JSON.stringify(cart.map(i => ({ id: i.id, qty: i.qty })))); } catch (e) {}
+    }
     renderBestsellers();
     renderPromoStrip();
   };
 
+  let cartRestored = false;
   function restoreCart() {
     try {
       const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-      if (!Array.isArray(saved) || !saved.length || cart.length) return;
+      if (!Array.isArray(saved) || !saved.length || cart.length) { cartRestored = true; return; }
       saved.forEach(s => {
         const p = PRODUCTS.find(x => x.id === s.id);
         if (!p || p.stockStatus === 'sinstock' || !(s.qty > 0)) return;
         const price = (p.isSale && p.salePrice > 0) ? p.salePrice : p.price;
         cart.push({ ...p, title: getCartProductTitle(p), price, qty: s.qty });
       });
+      cartRestored = true;
       updateCartUI();
       renderProducts();
-    } catch (e) {}
+    } catch (e) { cartRestored = true; }
   }
 
   /* ---------- 4. "Los más pedidos" arriba de todo ---------- */
@@ -430,7 +435,8 @@
       return;
     }
     const [best, ...rest] = ranked;
-    const alts = rest.slice(0, 2);
+    // Alternativas: si eligió con o sin palo, no sugerir del otro estilo
+    const alts = rest.filter(x => a.palo === 'any' || x.pr.palo === a.palo).slice(0, 2);
     const summary = QUESTIONS.map(q => (q.options.find(o => o.v === a[q.id]) || {}).t).filter(Boolean).join(', ');
     const waText = encodeURIComponent(`¡Hola Yerbazo! Hice el test y me salió ${getBaseProductTitle(getActiveVariantForGroup(best.g))}. Mis respuestas: ${summary}. ¿Me asesoran?`);
     box.innerHTML = `
