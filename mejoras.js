@@ -550,7 +550,7 @@
     const trigger = lastAddTrigger;
     lastAddTrigger = null;
     const p = PRODUCTS.find(x => x.id === id);
-    const card = trigger && trigger.closest('.product-item, .bs-card, .modal-card');
+    let card = trigger && trigger.closest('.product-item, .bs-card, .modal-card');
     const img = visibleImgIn(card);
     const startRect = trigger ? trigger.getBoundingClientRect() : null;
     origAddToCart.apply(this, arguments);
@@ -561,6 +561,7 @@
     document.body.appendChild(ghost);
     flyToCart(ghost, img);
     ghost.remove();
+    if (card && !card.isConnected && card.classList.contains('bs-card')) card = document.querySelector(`.bs-card[data-id="${id}"]`);
     const scope = card || document;
     const pill = scope.querySelector(`#action-box-${id} .card-qty-pill`) || (card && card.querySelector('.card-qty-pill'));
     if (pill) { pill.classList.remove('pill-pop'); void pill.offsetWidth; pill.classList.add('pill-pop'); }
