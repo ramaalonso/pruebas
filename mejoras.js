@@ -268,8 +268,8 @@
   const QUESTIONS = [
     { id: 'palo', title: '¿Cómo la tomás?', hint: 'La uruguaya es sin palo y más intensa.',
       options: [
-        { v: 'sin', icon: '🇺🇾', t: 'Sin palo', s: 'Estilo uruguayo' },
-        { v: 'con', icon: '🇦🇷', t: 'Con palo', s: 'Estilo argentino' },
+        { v: 'sin', icon: '<svg class="nq-flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="3" fill="#fcd116" stroke="#7b3f00" stroke-width=".4"/></svg>', t: 'Sin palo', s: 'Estilo uruguayo' },
+        { v: 'con', icon: '<svg class="nq-flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#74acdf"/><rect y="6" width="27" height="6" fill="#fff"/><circle cx="13.5" cy="9" r="2" fill="#f6b40e" stroke="#85340a" stroke-width=".4"/></svg>', t: 'Con palo', s: 'Estilo argentino' },
         { v: 'any', icon: '🤷', t: 'No sé / me da igual', s: 'Quiero probar' }
       ] },
     { id: 'int', title: '¿Qué tan intensa la querés?',
@@ -286,7 +286,7 @@
       ] },
     { id: 'prio', title: '¿Qué es lo que más te importa?',
       options: [
-        { v: 'liviana', icon: '🫶', t: 'Que no me caiga pesada', s: 'Cuidar el estómago' },
+        { v: 'liviana', icon: '💚', t: 'Que no me caiga pesada', s: 'Cuidar el estómago' },
         { v: 'rinde', icon: '⏱️', t: 'Que rinda horas', s: 'Mates largos' },
         { v: 'refinada', icon: '🏆', t: 'El mejor sabor', s: 'Algo más premium' },
         { v: 'noche', icon: '🌙', t: 'Tomar a la noche', s: 'Algo que relaje' }
