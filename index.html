@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YERBAZO | Yerba uruguaya premium en Buenos Aires</title>
+  <meta name="description" content="Yerba mate uruguaya seleccionada: Canarias, Baldo, Rei Verde, Pindaré y Verdecita. Envío gratis en Villa Devoto, Villa del Parque y Villa Pueyrredón. Pagás al recibir.">
+  <meta name="theme-color" content="#0f4b25">
+  <!-- Versión de prueba: no indexar -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="YERBAZO | Tu combustible diario">
+  <meta property="og:description" content="Yerba uruguaya seleccionada desde $5.700. Envío gratis en Devoto, V. del Parque y V. Pueyrredón. Pedí por WhatsApp.">
+  <meta property="og:image" content="https://yerbazo.com.ar/img/Baldo%201kg.webp">
+  <meta property="og:url" content="https://yerbazo.com.ar">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Yerbazo",
+    "image": "https://yerbazo.com.ar/img/logo.webp",
+    "url": "https://yerbazo.com.ar",
+    "telephone": "+5491134863026",
+    "priceRange": "$$",
+    "description": "Yerba mate uruguaya seleccionada en Buenos Aires. Envío gratis en Villa Devoto, Villa del Parque y Villa Pueyrredón.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR" }
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="https://yerbazo.com.ar/img/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="https://yerbazo.com.ar/img/logo.webp?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Estilos originales de la web + capa de mejoras -->
+  <link rel="stylesheet" href="https://yerbazo.com.ar/style.css?v=20261201_1">
+  <link rel="stylesheet" href="mejoras.css?v=1">
+</head>
+<body>
+
+  <header class="header" id="main-header">
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <a href="#envios" class="top-link"><i class="fa-solid fa-truck"></i> Envío GRATIS en Devoto, V. del Parque y V. Pueyrredón · Pagás al recibir</a>
+      </div>
+    </div>
+
+    <div class="container header-container">
+      <a href="#hero" class="brand-logo">
+        <img src="https://yerbazo.com.ar/img/logo.webp" alt="Yerbazo Logo" class="brand-img-logo" width="42" height="42">
+        <div class="brand-info">
+          <span class="brand-title">YERBAZO</span>
+          <span class="brand-sub">Tu combustible diario</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-menu">
+        <a href="#hero" class="nav-item active">Inicio</a>
+        <a href="#products" class="nav-item">Colección</a>
+        <a href="#quiz" class="nav-item">¿Qué yerba elegir?</a>
+        <a href="#envios" class="nav-item">Envíos</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://www.instagram.com/yerbazo.ba/" target="_blank" rel="noopener" class="icon-btn instagram-btn" title="Seguinos en Instagram @yerbazo.ba">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <button class="icon-btn cart-btn" id="cart-toggle-btn" title="Carrito" aria-label="Abrir carrito">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO: mensaje corto + los más pedidos con botón de compra a la vista -->
+  <section class="hero hero-compact" id="hero">
+    <div class="container hero-container">
+      <div class="hero-text">
+        <span class="eyebrow hero-eyebrow">Yerba uruguaya seleccionada</span>
+        <h1 class="hero-heading">El combustible diario que estabas buscando.</h1>
+        <p class="hero-subtext">Las mejores yerbas uruguayas al precio justo. Armá tu pedido y te lo llevamos.</p>
+
+        <!-- Promo vigente (se completa sola con las promos del panel) -->
+        <a href="#products" class="promo-strip" id="promo-strip" hidden></a>
+
+        <div class="bestsellers" id="bestsellers" aria-label="Los más pedidos">
+          <div class="bestsellers-head">
+            <span class="bestsellers-title"><i class="fa-solid fa-fire"></i> Los más pedidos</span>
+            <a href="#products" class="bestsellers-all">Ver todo <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="bestsellers-row" id="bestsellers-row"></div>
+        </div>
+
+        <div class="hero-btns">
+          <a href="#products" class="btn btn-dark">Ver toda la colección</a>
+          <a href="#quiz" class="btn btn-outline"><i class="fa-solid fa-wand-magic-sparkles" style="margin-right:6px;"></i>¿No sabés cuál elegir?</a>
+        </div>
+
+        <ul class="trust-row">
+          <li><i class="fa-solid fa-users"></i><span><strong>+100 materos</strong> ya nos compran</span></li>
+          <li><i class="fa-solid fa-truck-fast"></i><span><strong>Envío gratis</strong> en zona oeste</span></li>
+          <li><i class="fa-solid fa-hand-holding-dollar"></i><span><strong>Pagás al recibir</strong></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection Section -->
+  <section class="collection" id="products">
+    <div class="container">
+      <div class="section-intro collection-header-intro">
+        <span class="eyebrow">Catálogo</span>
+        <h2 class="title-serif">Nuestra colección</h2>
+      </div>
+
+      <div class="search-box-container">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Buscar yerba, yerbera..." class="search-input-field">
+          <button id="clear-search" class="search-clear-btn" style="display:none;" aria-label="Borrar búsqueda"><i class="fa-solid fa-circle-xmark"></i></button>
+        </div>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-filter="all">Todos</button>
+        <button class="tab-btn" data-filter="ofertas">Ofertas</button>
+        <button class="tab-btn" data-filter="yerbas">Yerbas</button>
+        <button class="tab-btn" data-filter="yerberas">Yerberas</button>
+        <button class="tab-btn" data-filter="accesorios">Accesorios</button>
+      </div>
+
+      <div class="catalog-bar">
+        <span id="catalog-count-display">Mostrando productos...</span>
+        <div class="sort-box">
+          <label for="sort-select">Ordenar:</label>
+          <select id="sort-select">
+            <option value="featured">Destacados</option>
+            <option value="price-low">Precio: menor a mayor</option>
+            <option value="price-high">Precio: mayor a menor</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+
+      <!-- Próximamente: mide la demanda antes de comprar stock -->
+      <div class="coming-soon">
+        <div class="coming-soon-text">
+          <span class="coming-soon-tag">Próximamente</span>
+          <h3>Mates y bombillas</h3>
+          <p>Estamos eligiendo los primeros modelos. Dejanos tu mensaje y sos de los primeros en enterarte.</p>
+        </div>
+        <a class="btn btn-dark" target="_blank" rel="noopener" href="https://wa.me/5491134863026?text=%C2%A1Hola%20Yerbazo!%20Avisame%20cuando%20lleguen%20los%20mates%20y%20bombillas%20%F0%9F%A7%89">
+          <i class="fa-brands fa-whatsapp" style="margin-right:8px;"></i>Avisame
+        </a>
+      </div>
+
+      <div class="whatsapp-consult-bar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <i class="fa-brands fa-whatsapp" style="font-size:1.8rem; color:#25D366;"></i>
+          <span style="font-size:1.05rem; font-weight:600;">¿Buscás otra variedad o tenés alguna duda?</span>
+        </div>
+        <a href="https://wa.me/5491134863026?text=%C2%A1Hola%20Yerbazo!%20Quisiera%20consultar%20por%20otras%20variedades%20de%20yerba." target="_blank" rel="noopener" class="btn btn-dark btn-sm">Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="quiz-section" id="quiz">
+    <div class="container">
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <span class="eyebrow">Asesor personalizado</span>
+          <h2 class="title-serif">Encontrá tu yerba ideal</h2>
+          <p>Tres preguntas y te decimos cuál va con vos.</p>
+        </div>
+        <div class="quiz-container" id="quiz-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por qué Yerbazo: versión corta -->
+  <section class="why" id="filosofia">
+    <div class="container">
+      <ul class="why-row">
+        <li><i class="fa-solid fa-award"></i><div><strong>Selección premium</strong><span>Solo marcas uruguayas con buen estacionamiento.</span></div></li>
+        <li><i class="fa-solid fa-tag"></i><div><strong>Precio justo</strong><span>Sin intermediarios ni sobreprecios.</span></div></li>
+        <li><i class="fa-solid fa-mug-hot"></i><div><strong>Te asesoramos</strong><span>Escribinos y te ayudamos a elegir.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Envíos -->
+  <section class="philosophy" id="envios" style="background: var(--color-cream); border-top: 1px solid var(--color-border);">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Envíos y retiros</span>
+        <h2 class="title-serif">¿Cómo te llega?</h2>
+      </div>
+
+      <div class="philosophy-grid ship-grid">
+        <div class="philosophy-card">
+          <span class="card-num"><i class="fa-solid fa-truck-fast"></i></span>
+          <h3>Envío GRATIS</h3>
+          <p>A domicilio en <strong>Villa Devoto</strong>, <strong>Villa del Parque</strong> y <strong>Villa Pueyrredón</strong>.</p>
+        </div>
+        <div class="philosophy-card highlight">
+          <span class="card-num"><i class="fa-solid fa-location-dot"></i></span>
+          <h3>Retiro GRATIS</h3>
+          <p>Coordinamos y retirás en <strong>Devoto</strong> o en <strong>UADE</strong>.</p>
+        </div>
+        <div class="philosophy-card">
+          <span class="card-num"><i class="fa-solid fa-motorcycle"></i></span>
+          <h3>Resto de CABA</h3>
+          <p>Coordinamos el envío por <strong>motomensajería</strong>.</p>
+        </div>
+      </div>
+
+      <div class="pay-strip">
+        <span class="pay-strip-label">Pagás al recibir:</span>
+        <span><i class="fa-solid fa-wallet"></i> Mercado Pago</span>
+        <span><i class="fa-solid fa-building-columns"></i> Transferencia</span>
+        <span><i class="fa-solid fa-money-bill-wave"></i> Efectivo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Tu carrito</h3>
+      <button class="close-cart-btn" id="close-cart" aria-label="Cerrar carrito"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items-wrapper" id="cart-items"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-coupon">
+        <input type="text" id="coupon-code" placeholder="Código de descuento">
+        <button onclick="applyCoupon()">Aplicar</button>
+      </div>
+      <div class="cart-subtotal-row"><span>Subtotal</span><span id="cart-subtotal">$0</span></div>
+      <div class="cart-discount-row" id="cart-discount-container" style="display:none; justify-content:space-between; margin-bottom:8px; font-size:0.9rem; color:#d32f2f; font-weight:600;">
+        <span id="cart-discount-label">Descuento</span>
+        <span id="cart-discount-amount">-$0</span>
+      </div>
+      <div class="cart-total-row"><span>Total</span><span id="cart-total">$0</span></div>
+      <button class="btn btn-dark btn-checkout" id="checkout-btn"><i class="fa-brands fa-whatsapp" style="margin-right:8px;"></i>Enviar pedido por WhatsApp</button>
+      <p class="cart-note">No pagás nada ahora: coordinamos la entrega y pagás al recibir.</p>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="modal-card" id="product-modal" style="display:none;">
+    <button onclick="closeProductModal()" class="modal-close-btn" aria-label="Cerrar">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div id="product-modal-body"></div>
+  </div>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-float" href="https://wa.me/5491134863026?text=%C2%A1Hola%20Yerbazo!%20Tengo%20una%20consulta%20%F0%9F%A7%89" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="brand-logo" style="margin-bottom:12px;">
+            <img src="https://yerbazo.com.ar/img/logo.webp" alt="Yerbazo" class="footer-logo-img" width="54" height="54" loading="lazy">
+            <span class="brand-title light">YERBAZO</span>
+          </div>
+          <p style="color: rgba(236, 231, 215, 0.85); font-size:0.95rem; margin-bottom:16px;">Yerba uruguaya seleccionada, al precio justo.</p>
+          <div class="footer-socials" style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="https://www.instagram.com/yerbazo.ba/" target="_blank" rel="noopener" class="btn btn-outline btn-sm footer-social-btn footer-ig-btn"><i class="fa-brands fa-instagram" style="margin-right:6px;"></i> @yerbazo.ba</a>
+            <a href="https://wa.me/5491134863026" target="_blank" rel="noopener" class="btn btn-outline btn-sm footer-social-btn footer-wa-btn"><i class="fa-brands fa-whatsapp" style="margin-right:6px;"></i> WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#products">Colección</a></li>
+            <li><a href="#quiz">¿Qué yerba elegir?</a></li>
+            <li><a href="#envios">Envíos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="https://wa.me/5491134863026" target="_blank" rel="noopener" style="color:inherit;"><i class="fa-brands fa-whatsapp" style="margin-right:6px; color:#25D366;"></i> +54 9 11 3486-3026</a></li>
+            <li><i class="fa-solid fa-location-dot" style="margin-right:6px; color:var(--color-secondary);"></i> Villa Devoto, Buenos Aires</li>
+            <li><i class="fa-solid fa-truck" style="margin-right:6px; color:var(--color-secondary);"></i> Envío gratis en zona oeste, moto al resto de CABA</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 YERBAZO. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Motor original de la tienda (catálogo, carrito, quiz, panel) -->
+  <script src="https://yerbazo.com.ar/app.js?v=20261201_1"></script>
+  <!-- Mejoras de esta versión de prueba -->
+  <script src="mejoras.js?v=1"></script>
+</body>
+</html>
