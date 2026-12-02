@@ -95,8 +95,8 @@
   }
 
   /* ---------- 4. "Los más pedidos" arriba de todo ---------- */
-  // Según la planilla, lo que más sale es Baldo y Rei Verde 1 kg.
-  const BESTSELLER_KEYS = ['baldo', 'reiverde_premium', 'canarias_tradicional'];
+  // Según la planilla, lo que más sale es Baldo 1 kg.
+  const BESTSELLER_KEYS = ['baldo'];
 
   function findGroup(key) {
     const groups = buildProductGroups(PRODUCTS);

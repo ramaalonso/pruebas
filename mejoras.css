@@ -251,3 +251,23 @@
   .wa-float { width: 54px; height: 54px; right: 14px; bottom: 14px; font-size: 1.75rem; }
   .cart-drawer-footer { padding-bottom: 20px; }
 }
+
+/* ---------- Una sola "más pedida", grande ---------- */
+.bestsellers-row.bs-single { display: block; margin: 0; padding: 0; overflow: visible; }
+.bs-single .bs-card {
+  display: grid; grid-template-columns: 120px 1fr; grid-template-areas: "img info" "img action";
+  align-items: center; gap: 8px 16px; padding: 14px;
+}
+.bs-single .bs-img { grid-area: img; padding: 10px; }
+.bs-single .bs-img img { width: 100px; height: 120px; }
+.bs-single .bs-info { grid-area: info; }
+.bs-single .bs-action { grid-area: action; }
+.bs-single .bs-name { min-height: 0; font-size: 1.35rem; }
+.bs-single .bs-size { font-size: 0.85rem; }
+.bs-single .bs-price { font-size: 1.4rem; }
+.bs-single .bs-action .add-btn { padding: 11px 10px; font-size: 0.95rem; }
+@media (max-width: 768px) {
+  .bestsellers-row.bs-single { margin: 0; padding: 0; }
+  .bs-single .bs-card { flex: none; grid-template-columns: 110px 1fr; }
+  .bs-single .bs-img img { width: 90px; height: 110px; }
+}
