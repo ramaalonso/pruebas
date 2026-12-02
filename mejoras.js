@@ -582,6 +582,28 @@
     document.querySelectorAll('section[id]').forEach(s => { s.style.scrollMarginTop = (h + 8) + 'px'; });
   }
 
+  /* ---------- Menú del celular animado ---------- */
+  function setupMenuAnimation() {
+    const nav = document.getElementById('nav-menu');
+    const btn = document.getElementById('mobile-toggle');
+    const overlay = document.getElementById('nav-overlay');
+    if (!nav || !btn) return;
+    // el overlay va dentro del body para cubrir toda la página
+    if (overlay) document.body.appendChild(overlay);
+    nav.querySelectorAll('.nav-item').forEach((it, i) => it.style.setProperty('--i', i));
+    const sync = () => {
+      const open = nav.classList.contains('active');
+      btn.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      if (overlay) overlay.classList.toggle('active', open);
+    };
+    new MutationObserver(sync).observe(nav, { attributes: true, attributeFilter: ['class'] });
+    if (overlay) overlay.addEventListener('click', () => nav.classList.remove('active'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') nav.classList.remove('active'); });
+    sync();
+  }
+
   /* ---------- Arranque ---------- */
   const origRenderProducts = window.renderProducts;
   window.renderProducts = function () {
@@ -598,6 +620,7 @@
     renderBestsellers();
     renderPromoStrip();
     renderQuiz();
+    setupMenuAnimation();
     // Cerrar el menú del celular al tocar una opción
     document.querySelectorAll('#nav-menu .nav-item').forEach(a => a.addEventListener('click', () => {
       document.getElementById('nav-menu')?.classList.remove('active');

@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Estilos originales de la web + capa de mejoras -->
   <link rel="stylesheet" href="https://yerbazo.com.ar/style.css?v=20261201_1">
-  <link rel="stylesheet" href="mejoras.css?v=7">
+  <link rel="stylesheet" href="mejoras.css?v=9">
 </head>
 <body>
 
@@ -58,11 +58,12 @@
       </a>
 
       <nav class="nav-links" id="nav-menu">
-        <a href="#hero" class="nav-item active">Inicio</a>
-        <a href="#products" class="nav-item">Colección</a>
-        <a href="#quiz" class="nav-item">¿Qué yerba elegir?</a>
-        <a href="#envios" class="nav-item">Envíos</a>
+        <a href="#hero" class="nav-item active"><i class="fa-solid fa-house"></i> Inicio</a>
+        <a href="#products" class="nav-item"><i class="fa-solid fa-leaf"></i> Colección</a>
+        <a href="#quiz" class="nav-item"><i class="fa-solid fa-wand-magic-sparkles"></i> ¿Qué yerba elegir?</a>
+        <a href="#envios" class="nav-item"><i class="fa-solid fa-truck-fast"></i> Envíos</a>
       </nav>
+      <div class="nav-overlay" id="nav-overlay"></div>
 
       <div class="header-actions">
         <a href="https://www.instagram.com/yerbazo.ba/" target="_blank" rel="noopener" class="icon-btn instagram-btn" title="Seguinos en Instagram @yerbazo.ba">
@@ -72,8 +73,8 @@
           <i class="fa-solid fa-bag-shopping"></i>
           <span class="cart-badge" id="cart-count">0</span>
         </button>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Menú">
-          <i class="fa-solid fa-bars"></i>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
       </div>
     </div>
@@ -315,6 +316,6 @@
   <!-- Motor original de la tienda (catálogo, carrito, quiz, panel) -->
   <script src="https://yerbazo.com.ar/app.js?v=20261201_1"></script>
   <!-- Mejoras de esta versión de prueba -->
-  <script src="mejoras.js?v=8"></script>
+  <script src="mejoras.js?v=9"></script>
 </body>
 </html>
