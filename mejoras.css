@@ -290,3 +290,25 @@
 }
 .cart-bump { animation: cartBump 0.45s cubic-bezier(.3,1.6,.5,1); }
 @keyframes cartBump { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+/* ---------- Carrito: todo el panel se desplaza junto (arreglo iPhone) ---------- */
+.cart-drawer {
+  height: 100vh; height: 100dvh;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  display: block;
+}
+.cart-drawer-header {
+  position: sticky; top: 0; z-index: 2; background: var(--color-white);
+  padding: 16px 20px;
+}
+.cart-items-wrapper { overflow: visible; flex-grow: 0; padding: 14px 20px 4px; }
+.cart-drawer-footer { padding: 16px 20px calc(24px + env(safe-area-inset-bottom)); }
+.close-cart-btn { color: var(--color-primary); font-size: 1.3rem; padding: 6px; }
+
+/* Productos del carrito más compactos */
+.cart-item { gap: 12px; margin-bottom: 12px; padding-bottom: 12px; }
+.cart-item > div:first-child { flex: 1; min-width: 0; }
+.cart-item-title { font-size: 0.95rem; line-height: 1.25; margin-bottom: 2px; }
+.cart-item .card-qty-pill, .cart-item .qty-control, .cart-item [class*="qty"] { flex-shrink: 0; }
+.cart-item .card-qty-pill { width: auto !important; min-width: 0; gap: 10px; }
+.cart-upsell-card { margin-bottom: 4px; }
