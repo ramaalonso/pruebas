@@ -30,17 +30,25 @@
     return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'producto';
   }
-  // Las fotos vienen achicadas (wsrv.nl, 480 px). Para la ficha pedimos más resolución.
+  // Las fotos vienen achicadas. Para la ficha pedimos el tamaño que haga falta:
+  // window.yzImg (mejoras.js) sabe qué versiones hay en img/opt.
+  function Y() { return window.yzImg; }
   function sized(url, w) {
     if (typeof url !== 'string') return url;
+    if (Y()) return Y().at(url, w);
     if (/wsrv\.nl/.test(url)) return url.replace(/([?&])w=\d+/, '$1w=' + w);
     return url;
   }
   function original(url) {
     if (typeof url !== 'string') return url;
+    if (Y()) return Y().full(url);
     var m = url.match(/wsrv\.nl\/\?url=([^&]+)/);
     return m ? decodeURIComponent(m[1]) : url;
   }
+  // Para el visor: la versión de 1600 px (rápida y nítida a pantalla completa).
+  // La original se pide recién cuando la persona hace zoom.
+  function big(url) { return sized(url, 1600); }
+  function blurOf(url) { var r = Y() && Y().lookup(url); return r ? r.e.b : ''; }
   var FALLBACK = 'img/logo.webp';
 
   function groups() { return buildProductGroups(PRODUCTS); }
@@ -88,7 +96,7 @@
     list = list.filter(function (u) { if (seen[u]) return false; seen[u] = true; return true; });
     return list.length ? list : [FALLBACK];
   }
-  function isFallbackImg(u) { var d = String(u); try { d = decodeURIComponent(d); } catch (e) {} return /img\/logo\.webp/.test(d); }
+  function isFallbackImg(u) { var d = String(u); try { d = decodeURIComponent(d); } catch (e) {} return /img\/(opt\/)?logo(-\d+)?\.webp/.test(d); }
 
   /* ---------- Rutas ---------- */
   function readRoute() {
@@ -246,9 +254,12 @@
 
   function slideHtml(u, i, name, n) {
     var fb = isFallbackImg(u);
-    var src = sized(u, 1000);
-    var srcset = (/wsrv\.nl/.test(u)) ? ' srcset="' + sized(u, 600) + ' 600w, ' + sized(u, 1000) + ' 1000w, ' + sized(u, 1400) + ' 1400w" sizes="(max-width: 900px) 100vw, 50vw"' : '';
+    var src = sized(u, 1200);
+    var set = fb ? '' : (Y() ? Y().srcset(u) : '');
+    var srcset = set ? ' srcset="' + esc(set) + '" sizes="(max-width: 900px) 100vw, 560px"' : '';
+    var lq = fb ? '' : blurOf(u);
     return '<div class="pdp-slide' + (fb ? ' is-fallback' : '') + '" role="group" aria-roledescription="foto" aria-label="Foto ' + (i + 1) + ' de ' + n + '" data-idx="' + i + '">' +
+      (lq ? '<span class="pdp-lqip" aria-hidden="true" style="background-image:url(\'' + lq + '\')"></span>' : '') +
       '<img src="' + esc(src) + '"' + srcset + ' alt="' + esc(name) + (n > 1 ? ' – foto ' + (i + 1) : '') + '" ' + (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') +
       ' decoding="async" draggable="false" onload="this.parentNode.classList.add(\'loaded\')" onerror="pdpImgError(this)">' +
       '</div>';
@@ -284,7 +295,7 @@
         var v = getActiveVariantForGroup(x);
         var img = imagesOf(v)[0];
         return '<button type="button" class="pdp-rel-card" data-pdp-id="' + v.id + '" aria-label="Ver ' + esc(x.baseTitle) + '">' +
-          '<span class="pdp-rel-img"><img src="' + esc(sized(img, 480)) + '" alt="' + esc(x.baseTitle) + '" loading="lazy" onerror="handleProductImgError(this)"></span>' +
+          '<span class="pdp-rel-img"><img src="' + esc(sized(img, 480)) + '"' + (Y() ? Y().attrs(img, '(max-width: 600px) 45vw, 220px', { maxW: 480 }) : '') + ' alt="' + esc(x.baseTitle) + '" loading="lazy" decoding="async" onerror="handleProductImgError(this)"></span>' +
           '<span class="pdp-rel-name">' + esc(x.baseTitle) + '</span>' +
           '<span class="pdp-rel-price">' + money(priceOf(v)) + '</span></button>';
       }).join('') + '</div></div>';
@@ -315,7 +326,7 @@
       '<div class="pdp-grid">' +
         '<div class="pdp-gallery' + (n > 1 ? ' has-thumbs' : '') + '">' +
           (n > 1 ? '<div class="pdp-thumbs" role="tablist" aria-label="Fotos">' + imgs.map(function (u, i) {
-            return '<button type="button" role="tab" class="pdp-thumb' + (i === prevIdx ? ' active' : '') + '" aria-selected="' + (i === prevIdx) + '" aria-label="Ver foto ' + (i + 1) + '" data-go="' + i + '"><img src="' + esc(sized(u, 160)) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'"></button>';
+            return '<button type="button" role="tab" class="pdp-thumb' + (i === prevIdx ? ' active' : '') + '" aria-selected="' + (i === prevIdx) + '" aria-label="Ver foto ' + (i + 1) + '" data-go="' + i + '"><img src="' + esc(sized(u, 160)) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'"></button>';
           }).join('') + '</div>' : '') +
           '<div class="pdp-main">' +
             '<div class="pdp-track" tabindex="0" aria-label="Fotos de ' + esc(name) + '. Usá las flechas para cambiar y Enter para ampliar.">' +
@@ -559,7 +570,8 @@
   function loadLbImage(dir) {
     var img = lb.querySelector('.lb-img');
     var u = current.imgs[lbState.idx];
-    var full = original(u);
+    var full = big(u);
+    lbState.hiRes = original(u) === full;
     lb.querySelector('.lb-count').textContent = current.imgs.length > 1 ? (lbState.idx + 1) + ' / ' + current.imgs.length : '';
     lb.classList.add('loading');
     setZoom(1, 0, 0, false);
@@ -571,7 +583,7 @@
     // precargar las vecinas
     [1, -1].forEach(function (k) {
       var n = current.imgs.length; if (n < 2) return;
-      var pre = new Image(); pre.src = original(current.imgs[(lbState.idx + k + n) % n]);
+      var pre = new Image(); pre.src = big(current.imgs[(lbState.idx + k + n) % n]);
     });
   }
 
@@ -591,6 +603,14 @@
     img.style.transition = animate ? 'transform .25s ease' : 'none';
     img.style.transform = 'translate(' + c.x + 'px,' + c.y + 'px) scale(' + s + ')';
     lb.classList.toggle('zoomed', s > 1.01);
+    // Con zoom fuerte se cambia a la foto original (máxima nitidez)
+    if (s > 1.6 && !lbState.hiRes && current) {
+      lbState.hiRes = true;
+      var hi = original(current.imgs[lbState.idx]), idxNow = lbState.idx;
+      var pre = new Image();
+      pre.onload = function () { if (lbIsOpen && lbState && lbState.idx === idxNow) img.src = hi; };
+      pre.src = hi;
+    }
     var outB = lb.querySelector('[data-lb="out"]'), rB = lb.querySelector('[data-lb="reset"]'), inB = lb.querySelector('[data-lb="in"]');
     if (outB) outB.disabled = s <= 1.01; if (rB) rB.disabled = s <= 1.01; if (inB) inB.disabled = s >= 4.99;
   }

@@ -11,16 +11,124 @@
   const CART_KEY = 'yerbazo_cart_v1';
 
   /* ---------- 1. Fotos livianas ----------
-     Las fotos originales pesan ~400 KB (hasta 1,2 MB). En esta prueba
-     se sirven redimensionadas a 480 px por un CDN de imágenes. En la web
-     real conviene guardar los archivos ya achicados. */
-  function lightImg(src, w) {
-    if (!src || typeof src !== 'string') src = 'img/logo.webp';
-    if (/^https?:\/\//.test(src) || src.startsWith('data:')) return src;
+     Las fotos originales pesan ~400 KB (hasta 1,2 MB). img-tamanos.js trae la
+     lista de versiones ya achicadas en img/opt (320 a 1600 px de ancho, WebP)
+     y una vista previa borrosa de cada una: cada lugar pide el tamaño justo
+     desde nuestro propio servidor. Una foto que no esté en la lista (por
+     ejemplo, una nueva cargada desde el panel) se achica con wsrv.nl como antes. */
+  const OPT = 'img/opt/';
+  function catalog() { return window.YERBAZO_IMG || {}; }
+  let bySlug = null, bySlugFor = null;
+  function slugIndex() {
+    const c = catalog();
+    if (bySlugFor !== c) {
+      bySlug = {}; bySlugFor = c;
+      Object.keys(c).forEach(k => { bySlug[c[k].s] = k; });
+    }
+    return bySlug;
+  }
+  // Devuelve { key: 'img/Baldo 1kg.webp', e: {...} } para cualquier forma de la
+  // dirección: ruta original, ruta en img/opt o dirección de wsrv.nl.
+  function lookup(url) {
+    if (!url || typeof url !== 'string' || url.startsWith('data:')) return null;
+    let u = url;
+    const m = u.match(/wsrv\.nl\/\?url=([^&]+)/);
+    if (m) { try { u = decodeURIComponent(m[1]); } catch (e) { return null; } }
+    u = u.split('#')[0].split('?')[0];
+    if (u.startsWith(SITE)) u = u.slice(SITE.length);
+    else if (/^https?:\/\//.test(u)) {
+      const i = u.indexOf('/img/');
+      if (i < 0) return null;
+      u = u.slice(i + 1);
+    }
+    u = u.replace(/^\.?\//, '');
+    try { u = decodeURI(u); } catch (e) {}
+    const c = catalog();
+    if (c[u]) return { key: u, e: c[u] };
+    const o = u.match(/^img\/opt\/(.+)-\d+\.webp$/);
+    if (o) { const k = slugIndex()[o[1]]; if (k) return { key: k, e: c[k] }; }
+    return null;
+  }
+  function encPath(path) { return path.split('/').map(encodeURIComponent).join('/'); }
+  function wsrv(src, w) {
     const abs = SITE + src.replace(/^\//, '').split('/').map(encodeURIComponent).join('/');
     return 'https://wsrv.nl/?url=' + encodeURIComponent(abs) + '&w=' + (w || 480) + '&output=webp&q=78';
   }
+  // La versión más chica que tenga al menos w píxeles de ancho
+  function atWidth(url, w) {
+    const r = lookup(url);
+    if (!r) return (typeof url === 'string' && /wsrv\.nl/.test(url)) ? url.replace(/([?&])w=\d+/, '$1w=' + w) : url;
+    const ws = r.e.w;
+    for (let i = 0; i < ws.length; i++) if (ws[i] >= w) return OPT + r.e.s + '-' + ws[i] + '.webp';
+    return encPath(r.key); // ninguna alcanza: la original
+  }
+  function srcsetOf(url, maxW) {
+    const r = lookup(url);
+    if (!r) {
+      if (typeof url === 'string' && /wsrv\.nl/.test(url)) {
+        return [480, 800, 1200, 1600].filter(w => !maxW || w <= maxW).map(w => atWidth(url, w) + ' ' + w + 'w').join(', ');
+      }
+      return '';
+    }
+    const parts = r.e.w.filter(w => !maxW || w <= maxW).map(w => OPT + r.e.s + '-' + w + '.webp ' + w + 'w');
+    if (!maxW || r.e.W <= maxW || !parts.length) parts.push(encPath(r.key) + ' ' + r.e.W + 'w');
+    return parts.join(', ');
+  }
+  function fullOf(url) {
+    const r = lookup(url);
+    if (r) return encPath(r.key);
+    const m = typeof url === 'string' && url.match(/wsrv\.nl\/\?url=([^&]+)/);
+    return m ? decodeURIComponent(m[1]) : url;
+  }
+  // Atributos listos para un <img>: srcset, sizes, proporción y vista previa borrosa
+  function imgAttrs(url, sizes, opts) {
+    opts = opts || {};
+    const r = lookup(url);
+    const set = srcsetOf(url, opts.maxW);
+    let out = set ? ' srcset="' + set + '" sizes="' + sizes + '"' : '';
+    if (r) {
+      const st = [];
+      if (opts.ratio) st.push('aspect-ratio:' + r.e.W + '/' + r.e.H);
+      if (opts.blur !== false) st.push("background:url('" + r.e.b + "') center/contain no-repeat");
+      if (st.length) out += ' style="' + st.join(';') + '"' + (opts.blur !== false ? ' data-lqip' : '');
+    }
+    return out;
+  }
+  function ratioOf(url) { const r = lookup(url); return r ? r.e.W / r.e.H : 0.75; }
+
+  function lightImg(src, w) {
+    if (!src || typeof src !== 'string') src = 'img/logo.webp';
+    if (src.startsWith('data:')) return src;
+    if (lookup(src)) return atWidth(src, w || 480);
+    if (/^https?:\/\//.test(src)) return src;
+    return wsrv(src, w);
+  }
   window.lightImg = lightImg;
+  window.yzImg = { lookup, at: atWidth, srcset: srcsetOf, full: fullOf, attrs: imgAttrs, ratio: ratioOf };
+
+  // La vista previa borrosa se quita apenas llega la foto (por si tiene transparencias)
+  document.addEventListener('load', function (e) {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && t.hasAttribute('data-lqip')) {
+      t.style.background = ''; t.removeAttribute('data-lqip');
+    }
+  }, true);
+  document.addEventListener('error', function (e) {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && t.hasAttribute('srcset') && !/logo\.webp/.test(t.src)) t.removeAttribute('srcset');
+    if (t && t.tagName === 'IMG' && t.hasAttribute('data-lqip')) { t.style.background = ''; t.removeAttribute('data-lqip'); }
+  }, true);
+
+  // Foto de las tarjetas del catálogo: alto fijo (210 px; 130 px en el celular),
+  // así que el ancho que se ve depende de la proporción de la foto.
+  window.createProductSVG = function (p) {
+    const rawSrc = (p.images && p.images.length > 0) ? p.images[0] : (p.image || 'img/logo.webp');
+    const src = typeof rawSrc === 'string' ? rawSrc.replace(/\.(jpg|jpeg|png)$/i, '.webp') : 'img/logo.webp';
+    const ar = ratioOf(src);
+    const sizes = '(max-width: 768px) ' + Math.ceil(130 * ar) + 'px, ' + Math.ceil(210 * ar) + 'px';
+    return '<img src="' + atWidth(src, 480) + '"' + imgAttrs(src, sizes, { ratio: true, maxW: 800 }) +
+      ' alt="' + String(p.title || '').replace(/"/g, '&quot;') + '" class="product-real-img" loading="lazy" decoding="async" onerror="handleProductImgError(this);">';
+  };
 
   /* ---------- 2. Correcciones de texto ---------- */
   const FIXES = [
@@ -59,7 +167,7 @@
         p.shortDesc = 'Yerbera de gamuza ' + String(p.color).toLowerCase() + ' con capacidad de 400 g.';
       }
       if (p.image) p.image = lightImg(p.image);
-      if (Array.isArray(p.images)) p.images = p.images.map(i => lightImg(i, 720));
+      if (Array.isArray(p.images)) p.images = p.images.map(i => lightImg(i, lookup(i) ? 480 : 720));
       return p;
     });
   };
@@ -132,7 +240,7 @@
       return `
         <div class="bs-card" data-id="${p.id}">
           <button type="button" class="bs-img" onclick="openProductModal(${p.id})" aria-label="Ver ${name}">
-            <img src="${p.image}" alt="${name}" width="96" height="96" loading="eager" onerror="handleProductImgError(this)">
+            <img src="${atWidth(p.image, 320)}"${imgAttrs(p.image, '96px', { maxW: 480 })} alt="${name}" width="96" height="96" loading="eager" decoding="async" onerror="handleProductImgError(this)">
           </button>
           <div class="bs-info">
             <span class="bs-name" data-pdp-id="${p.id}" role="link" tabindex="0">${name}</span>
@@ -391,7 +499,7 @@
     if (!main) {
       return `
         <div class="nq-alt">
-          <img src="${p.image}" alt="${name}" loading="lazy" onerror="handleProductImgError(this)" data-pdp-id="${p.id}" role="link" tabindex="0">
+          <img src="${atWidth(p.image, 320)}"${imgAttrs(p.image, '56px', { maxW: 480 })} alt="${name}" loading="lazy" decoding="async" onerror="handleProductImgError(this)" data-pdp-id="${p.id}" role="link" tabindex="0">
           <div class="nq-alt-info">
             <strong data-pdp-id="${p.id}" role="link" tabindex="0">${name}</strong>
             <small>${x.pr.why}</small>
@@ -406,7 +514,7 @@
       <div class="nq-main">
         <span class="nq-badge">🏆 Tu yerba ideal</span>
         <div class="nq-main-body">
-          <img src="${p.image}" alt="${name}" onerror="handleProductImgError(this)" data-pdp-id="${p.id}" role="link" tabindex="0">
+          <img src="${atWidth(p.image, 320)}"${imgAttrs(p.image, '(max-width: 768px) 92px, 120px', { maxW: 480, blur: false })} alt="${name}" decoding="async" onerror="handleProductImgError(this)" data-pdp-id="${p.id}" role="link" tabindex="0">
           <div>
             <h3 data-pdp-id="${p.id}" role="link" tabindex="0">${name}</h3>
             <p>${x.pr.why}</p>
