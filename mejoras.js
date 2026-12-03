@@ -188,6 +188,8 @@
     }
     renderBestsellers();
     renderPromoStrip();
+    syncClearBtn();
+    if (cart.length && undoSnap) hideUndo();
   };
 
   let cartRestored = false;
@@ -206,6 +208,70 @@
       renderProducts();
     } catch (e) { cartRestored = true; }
   }
+
+  /* ---------- 3b. Botón "Vaciar carrito" con Deshacer ----------
+     Aparece solo cuando hay productos. Vacía al toque y durante unos
+     segundos ofrece "Deshacer", por si se tocó sin querer. */
+  let undoSnap = null, undoTimer = null;
+  function setupClearCart() {
+    const header = document.querySelector('#cart-drawer .cart-drawer-header');
+    if (!header || document.getElementById('cart-clear-btn')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'cart-clear-btn'; btn.className = 'cart-clear-btn'; btn.hidden = true;
+    btn.innerHTML = '<i class="fa-regular fa-trash-can" aria-hidden="true"></i> Vaciar carrito';
+    btn.addEventListener('click', clearCart);
+    header.insertBefore(btn, document.getElementById('close-cart'));
+    const bar = document.createElement('div');
+    bar.id = 'cart-undo'; bar.className = 'cart-undo'; bar.hidden = true;
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span>Vaciaste el carrito.</span><button type="button">Deshacer</button>';
+    bar.querySelector('button').addEventListener('click', undoClear);
+    header.insertAdjacentElement('afterend', bar);
+    syncClearBtn();
+  }
+  function syncClearBtn() {
+    const btn = document.getElementById('cart-clear-btn');
+    if (btn) btn.hidden = !(typeof cart !== 'undefined' && cart.length);
+  }
+  function hideUndo() {
+    clearTimeout(undoTimer); undoTimer = null; undoSnap = null;
+    const bar = document.getElementById('cart-undo'); if (bar) bar.hidden = true;
+  }
+  function refreshAfterCartChange() {
+    updateCartUI();
+    if (typeof renderProducts === 'function') { try { renderProducts(); } catch (e) {} }
+  }
+  function clearCart() {
+    if (!cart.length) return;
+    undoSnap = {
+      items: cart.map(i => ({ ...i })),
+      discount: appliedDiscount,
+      promos: Array.from(claimedPromoIds)
+    };
+    cart.length = 0;
+    appliedDiscount = 0;
+    claimedPromoIds.clear();
+    refreshAfterCartChange();
+    const bar = document.getElementById('cart-undo');
+    if (bar) { bar.hidden = false; bar.querySelector('button').focus(); }
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(hideUndo, 8000);
+  }
+  function undoClear() {
+    const snap = undoSnap;
+    hideUndo();
+    if (!snap) return;
+    // Si mientras tanto agregó algo, se suma a lo que había
+    snap.items.forEach(it => {
+      const ex = cart.find(c => c.id === it.id);
+      if (ex) ex.qty += it.qty; else cart.push(it);
+    });
+    appliedDiscount = snap.discount;
+    snap.promos.forEach(id => claimedPromoIds.add(id));
+    refreshAfterCartChange();
+    const btn = document.getElementById('cart-clear-btn'); if (btn && !btn.hidden) btn.focus();
+  }
+  window.clearCart = clearCart;
 
   /* ---------- 4. "Los más pedidos" arriba de todo ---------- */
   // Según la planilla, lo que más sale es Baldo 1 kg.
@@ -750,6 +816,7 @@
     safe(fitHeaderOffset);
     window.addEventListener('resize', fitHeaderOffset);
     safe(setupCheckoutForm);
+    safe(setupClearCart);
     safe(restoreCart);
     safe(renderBestsellers);
     safe(renderPromoStrip);
