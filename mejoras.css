@@ -426,3 +426,35 @@
 .cart-undo[hidden] { display: none; }
 .cart-undo button { background: none; border: 0; color: #ffd28a; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 4px 2px; }
 @keyframes cartUndoIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Carrito: abrir y cerrar fluido ----------
+   Antes se animaba "right" (el navegador recalculaba toda la página en cada
+   cuadro). Ahora se desliza con transform, que lo mueve la placa de video. */
+.cart-drawer,
+.cart-drawer.active {
+  right: 0;
+}
+.cart-drawer {
+  transform: translate3d(105%, 0, 0);
+  visibility: hidden;
+  transition: transform .32s cubic-bezier(.32, .72, 0, 1), visibility 0s linear .32s;
+  will-change: transform;
+  contain: layout style;
+  backface-visibility: hidden;
+}
+.cart-drawer.active {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  transition: transform .32s cubic-bezier(.32, .72, 0, 1), visibility 0s;
+}
+.cart-backdrop {
+  transition: opacity .32s cubic-bezier(.32, .72, 0, 1);
+  will-change: opacity;
+}
+/* La página de atrás no se mueve mientras el carrito está abierto */
+html.cart-locked { overflow: hidden; }
+html.cart-locked.cart-gutter { scrollbar-gutter: stable; } /* compus con barra de scroll fija: que no salte */
+html.cart-locked body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .cart-drawer, .cart-drawer.active, .cart-backdrop { transition: none; }
+}

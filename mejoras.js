@@ -209,6 +209,42 @@
     } catch (e) { cartRestored = true; }
   }
 
+  /* ---------- 3a. Carrito: abrir y cerrar fluido ----------
+     La animación está en mejoras.css. Acá: la página de atrás queda quieta
+     mientras el carrito está abierto, Esc lo cierra y el foco va y vuelve. */
+  function setupCartDrawerFeel() {
+    const drawer = document.getElementById('cart-drawer');
+    if (!drawer || drawer.__feel) return;
+    drawer.__feel = true;
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    drawer.setAttribute('aria-label', 'Tu carrito');
+    let opener = null, wasOpen = drawer.classList.contains('active');
+    const sync = () => {
+      const open = drawer.classList.contains('active');
+      if (open === wasOpen) return;
+      wasOpen = open;
+      const html = document.documentElement;
+      if (open) html.classList.toggle('cart-gutter', window.innerWidth - html.clientWidth > 0);
+      html.classList.toggle('cart-locked', open);
+      if (open) {
+        opener = document.activeElement;
+        drawer.scrollTop = 0;
+        const x = document.getElementById('close-cart');
+        // Esperar a que arranque el deslizamiento para no cortarlo
+        if (x) setTimeout(() => { if (drawer.classList.contains('active')) x.focus({ preventScroll: true }); }, 60);
+      } else if (opener && drawer.contains(document.activeElement)) {
+        try { opener.focus({ preventScroll: true }); } catch (e) {}
+        opener = null;
+      }
+    };
+    new MutationObserver(sync).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && drawer.classList.contains('active') && typeof closeCartDrawer === 'function') closeCartDrawer();
+    });
+    sync();
+  }
+
   /* ---------- 3b. Botón "Vaciar carrito" con Deshacer ----------
      Aparece solo cuando hay productos. Vacía al toque y durante unos
      segundos ofrece "Deshacer", por si se tocó sin querer. */
@@ -817,6 +853,7 @@
     window.addEventListener('resize', fitHeaderOffset);
     safe(setupCheckoutForm);
     safe(setupClearCart);
+    safe(setupCartDrawerFeel);
     safe(restoreCart);
     safe(renderBestsellers);
     safe(renderPromoStrip);
