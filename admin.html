@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[PRUEBAS] Panel Admin | YERBAZO</title>
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Favicon / Icono de la pestaña -->
+  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png?v=2">
+  <link rel="icon" type="image/webp" href="img/logo.webp?v=2">
+  <link rel="shortcut icon" href="favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="img/logo.webp?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Admin Dashboard Specific Styles */
+    .admin-body {
+      background: #f4f1ea;
+      min-height: 100vh;
+      padding-top: 90px;
+    }
+    .admin-header {
+      background: var(--color-primary);
+      color: var(--color-cream);
+      padding: 16px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+    .admin-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .admin-title-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .admin-title-box h1 {
+      font-family: 'Cooper Black', 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--color-cream);
+      margin: 0;
+    }
+    .admin-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-tab-btn {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 16px;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+    .admin-tab-btn:hover, .admin-tab-btn.active {
+      background: var(--color-secondary);
+      color: #fff;
+      border-color: var(--color-secondary);
+    }
+    .admin-card {
+      background: #fff;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--color-border);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    .admin-table th, .admin-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: middle;
+    }
+    .admin-table th {
+      background: var(--color-cream-light);
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+    .admin-table img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #f9f9f9;
+      border: 1px solid #eee;
+    }
+    .admin-input {
+      padding: 8px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .price-input {
+      font-weight: 700;
+      color: var(--color-primary);
+      width: 110px;
+    }
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #ccc;
+      transition: .3s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #2e7d32;
+    }
+    input:checked + .slider.slider-sale {
+      background-color: #e68628;
+    }
+    input:checked + .slider.slider-urgent {
+      background-color: #d32f2f;
+    }
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+    .badge-preview {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-urgent {
+      background: #d32f2f;
+      color: #fff;
+    }
+    .badge-sale {
+      background: #e68628;
+      color: #fff;
+    }
+    .badge-normal {
+      background: #eee;
+      color: #666;
+    }
+    .quiz-tree-card {
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 22px;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15,75,37,0.04);
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .quiz-tree-card.is-start {
+      border-left: 6px solid var(--color-secondary);
+      background: #fdfcf9;
+    }
+    .quiz-option-item {
+      background: #fbfaf7;
+      border: 1px solid #e8e3d8;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .quiz-dest-box {
+      background: #ffffff;
+      border: 1px dashed #d5cebf;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .flex-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .drag-handle {
+      cursor: grab;
+      color: #aaa;
+      font-size: 1.1rem;
+      padding: 4px 6px;
+      user-select: none;
+      transition: color 0.2s;
+    }
+    .drag-handle:hover {
+      color: var(--color-primary);
+    }
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+    tr.dragging {
+      opacity: 0.4;
+      background: #e8f5e9 !important;
+    }
+    tr.drag-over {
+      border-top: 3px solid var(--color-secondary) !important;
+    }
+    .order-arrows {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .order-arrows button {
+      background: none;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      color: #666;
+      line-height: 1;
+      transition: all 0.15s;
+    }
+    .order-arrows button:hover {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+    }
+  </style>
+</head>
+<body class="admin-body">
+  <div id="pruebas-banner" style="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483647;background:#c62828;color:#fff;font:700 13px/1.2 system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap;">🧪 PRUEBAS · no es la web real</div>
+
+  <!-- ADMIN LOGIN OVERLAY -->
+  <div id="admin-login-overlay" style="position:fixed; inset:0; background:linear-gradient(135deg, #0a351a 0%, #0f4b25 100%); z-index:99999; display:flex; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#ffffff; border-radius:16px; padding:40px; max-width:400px; width:100%; box-shadow:0 12px 40px rgba(0,0,0,0.3); text-align:center;">
+      <img src="img/logo.webp" alt="Yerbazo Logo" style="width:72px; height:72px; border-radius:50%; margin-bottom:16px; box-shadow:0 4px 14px rgba(15,75,37,0.2);">
+      <h2 style="font-family:'Cooper Black', 'Playfair Display', serif; color:var(--color-primary); font-size:1.6rem; margin-bottom:6px;">Acceso Administrador</h2>
+      <p style="color:var(--color-text-muted); font-size:0.88rem; margin-bottom:24px;">Ingresá con tu usuario de Firebase para acceder al panel.</p>
+
+      <form onsubmit="handleAdminLogin(event)">
+        <div style="margin-bottom:14px; text-align:left;">
+          <label for="admin-email-input" style="font-size:0.8rem; font-weight:700; color:var(--color-primary); display:block; margin-bottom:4px;">Email</label>
+          <input type="email" id="admin-email-input" class="admin-input" placeholder="tu@email.com" required autofocus autocomplete="username" style="padding:12px; border-radius:8px;">
+        </div>
+        <div style="margin-bottom:18px; text-align:left;">
+          <label for="admin-password-input" style="font-size:0.8rem; font-weight:700; color:var(--color-primary); display:block; margin-bottom:4px;">Contraseña</label>
+          <input type="password" id="admin-password-input" class="admin-input" placeholder="Ingresá tu contraseña" required autocomplete="current-password" style="padding:12px; border-radius:8px;">
+        </div>
+
+        <div id="admin-login-error" style="display:none; color:#d32f2f; background:#ffebee; padding:10px; border-radius:6px; font-size:0.82rem; font-weight:600; margin-bottom:16px;">
+          Contraseña incorrecta.
+        </div>
+
+        <button type="submit" class="btn btn-dark" style="width:100%; padding:14px; font-size:0.95rem; font-weight:700; border-radius:8px;">Iniciar Sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Navigation Bar -->
+  <header class="admin-header">
+    <div class="container">
+      <div class="admin-title-box">
+        <img src="img/logo.webp" alt="Yerbazo" style="width:36px; height:36px; border-radius:50%;">
+        <h1>YERBAZO Panel Admin</h1>
+      </div>
+      <div class="admin-nav">
+        <button class="admin-tab-btn active" onclick="showAdminSection('products-section', this)"><i class="fa-solid fa-boxes-stacked"></i> Productos & Precios</button>
+        <button class="admin-tab-btn" onclick="showAdminSection('coupons-section', this)"><i class="fa-solid fa-ticket"></i> Códigos de Descuento</button>
+        <button class="admin-tab-btn" onclick="showAdminSection('promos-section', this)"><i class="fa-solid fa-gift"></i> Promos Especiales</button>
+        <button class="admin-tab-btn" onclick="showAdminSection('quiz-section', this)"><i class="fa-solid fa-clipboard-question"></i> Asesor Personalizado</button>
+        <a href="index.html" target="_blank" class="btn btn-outline btn-sm" style="color:#fff; border-color:#fff;"><i class="fa-solid fa-store"></i> Ver Tienda en Vivo</a>
+        <button class="btn btn-outline btn-sm" style="color:#ff6b6b; border-color:#ff6b6b;" onclick="handleAdminLogout()"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="margin-top:20px;">
+
+    <!-- Notification Toast -->
+    <div id="admin-toast" style="display:none; position:fixed; bottom:20px; right:20px; background:var(--color-primary); color:#fff; padding:12px 24px; border-radius:6px; z-index:2000; box-shadow:0 6px 20px rgba(0,0,0,0.2); font-weight:600;"></div>
+
+    <!-- SECTION 1: PRODUCT & PRICE MANAGER -->
+    <section id="products-section" class="admin-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <div>
+          <h2 style="font-family:'Playfair Display', serif; color:var(--color-primary); margin-bottom:4px;">Gestión de Productos, Precios y Banners</h2>
+          <p style="color:var(--color-text-muted); font-size:0.9rem;">Modificá precios, cambiá fotos, agregá nuevos productos o activá/desactivá el banner de "¡Últimas unidades!".</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-dark btn-sm" onclick="openAddProductModal()"><i class="fa-solid fa-plus"></i> Agregar Producto</button>
+          <button class="btn btn-primary btn-sm" style="background:var(--color-secondary); color:#fff; border:none;" onclick="saveAllProducts()"><i class="fa-solid fa-floppy-disk"></i> Guardar Cambios</button>
+        </div>
+      </div>
+
+      <!-- Admin Category Filter Bar -->
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px; flex-wrap:wrap; background:#f4f1ea; padding:10px 14px; border-radius:8px;">
+        <span style="font-size:0.85rem; font-weight:700; color:var(--color-primary); margin-right:4px;"><i class="fa-solid fa-filter"></i> Filtrar Categoría:</span>
+        <button class="btn btn-sm admin-cat-btn active" id="admin-cat-all" onclick="filterAdminProducts('all')">Todos</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-ofertas" onclick="filterAdminProducts('ofertas')">Ofertas</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-yerbas" onclick="filterAdminProducts('yerbas')">Yerbas</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-yerberas" onclick="filterAdminProducts('yerberas')">Yerberas</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-mates" onclick="filterAdminProducts('mates')">Mates</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-bombillas" onclick="filterAdminProducts('bombillas')">Bombillas</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-accesorios" onclick="filterAdminProducts('accesorios')">Accesorios</button>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="width:70px; text-align:center;">Orden</th>
+              <th>Foto(s)</th>
+              <th>Producto & Categoría</th>
+              <th>Versiones Activas</th>
+              <th>Precios Normales ($)</th>
+              <th>Oferta y Precio Oferta ($)</th>
+              <th>Estado de Stock</th>
+              <th>Ruta de Imagen Principal</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="admin-products-table-body">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DISCOUNT COUPONS MANAGER -->
+    <section id="coupons-section" class="admin-card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <div>
+          <h2 style="font-family:'Playfair Display', serif; color:var(--color-primary); margin-bottom:4px;">Gestión de Códigos de Descuento</h2>
+          <p style="color:var(--color-text-muted); font-size:0.9rem;">Creá, editá los porcentajes o eliminá cupones de descuento. Los cambios se guardan y sincronizan al instante en la tienda.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="openAddCouponModal()"><i class="fa-solid fa-plus"></i> Crear Nuevo Código</button>
+          <button type="button" class="btn btn-primary btn-sm" style="background:var(--color-secondary); color:#fff; border:none;" onclick="saveAllCoupons()"><i class="fa-solid fa-floppy-disk"></i> Guardar Cambios</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="min-width:200px;">Código del Cupón</th>
+              <th style="min-width:180px;">Porcentaje de Descuento</th>
+              <th style="min-width:150px;">Estado</th>
+              <th style="min-width:130px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="admin-coupons-table-body">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2B: PROMOS ESPECIALES (REGALO POR KG DE YERBA) -->
+    <section id="promos-section" class="admin-card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <div>
+          <h2 style="font-family:'Playfair Display', serif; color:var(--color-primary); margin-bottom:4px;">Promos Especiales</h2>
+          <p style="color:var(--color-text-muted); font-size:0.9rem;">Regalá un producto cuando el cliente llega a cierta cantidad de kilos de yerba. El carrito le avisa cuánto le falta y, al llegar, le ofrece el regalo con un botón <strong>Reclamar</strong>.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="addAdminPromo()"><i class="fa-solid fa-plus"></i> Crear Nueva Promo</button>
+          <button type="button" class="btn btn-primary btn-sm" style="background:var(--color-secondary); color:#fff; border:none;" onclick="saveAllPromos()"><i class="fa-solid fa-floppy-disk"></i> Guardar Cambios</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="min-width:200px;">Nombre de la Promo</th>
+              <th style="min-width:150px;">Mínimo de Yerba</th>
+              <th style="min-width:220px;">Producto de Regalo</th>
+              <th style="min-width:110px;">Cantidad</th>
+              <th style="min-width:140px;">Estado</th>
+              <th style="min-width:120px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="admin-promos-table-body">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--color-text-muted); font-size:0.82rem; margin-top:12px;"><i class="fa-solid fa-circle-info"></i> Solo cuentan los paquetes de yerba (1 kg y 500 g). Si el cliente baja de los kilos mínimos, el regalo se quita solo del carrito.</p>
+    </section>
+
+    <!-- SECTION 3: ASESOR PERSONALIZADO (QUIZ) MANAGER -->
+    <section id="quiz-section" class="admin-card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <div>
+          <h2 style="font-family:'Playfair Display', serif; color:var(--color-primary); margin-bottom:4px;">Árbol de Decisión del Asesor Personalizado</h2>
+          <p style="color:var(--color-text-muted); font-size:0.9rem;">Configurá las preguntas condicionales. Cada respuesta puede derivar a otra pregunta o recomendar directamente una yerba final (mostrando 1kg y 500g juntos).</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="toggleQuizTreePreview()" id="btn-toggle-quiz-preview"><i class="fa-solid fa-sitemap"></i> Ver Mapa de Caminos</button>
+          <button class="btn btn-outline btn-sm" style="color:#666;" onclick="resetQuizTreeToDefault()"><i class="fa-solid fa-rotate-left"></i> Restaurar Inicial</button>
+          <button class="btn btn-dark btn-sm" onclick="addNewQuizQuestion()"><i class="fa-solid fa-plus"></i> Agregar Pregunta</button>
+          <button class="btn btn-primary btn-sm" style="background:var(--color-secondary); color:#fff; border:none;" onclick="saveQuizTree()"><i class="fa-solid fa-floppy-disk"></i> Guardar Cambios</button>
+        </div>
+      </div>
+
+      <!-- Live Tree Validation Status -->
+      <div id="quiz-tree-validation-alert" style="margin-bottom:20px;">
+        <!-- Dynamically rendered badge/alert -->
+      </div>
+
+      <!-- Visual Path Map / Diagram (Collapsible) -->
+      <div id="quiz-tree-preview-box" style="display:none; margin-bottom:25px; padding:20px; background:#fbfaf8; border:1px solid var(--color-border); border-radius:8px;">
+        <!-- Dynamically rendered tree paths -->
+      </div>
+
+      <!-- Question Cards List -->
+      <div id="quiz-questions-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ADD / EDIT PRODUCT MODAL -->
+  <div id="add-prod-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:680px; max-height:90vh; overflow-y:auto;">
+      <button type="button" onclick="closeAddProductModal()" style="position:absolute; top:15px; right:15px; background:none; border:none; font-size:1.3rem; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+      <h3 style="font-family:'Playfair Display', serif; color:var(--color-primary); margin-bottom:15px;" id="modal-form-title">Agregar Nuevo Producto</h3>
+      
+      <form id="add-product-form" onsubmit="handleSaveProduct(event)">
+        <input type="hidden" id="edit-group-key" value="">
+
+        <div class="flex-row" style="margin-bottom:12px;">
+          <div style="flex:1.4;">
+            <label style="font-size:0.85rem; font-weight:600;">Nombre del Producto (sin 1kg/500g):</label>
+            <input type="text" id="prod-title" class="admin-input" placeholder="Ej. Canarias Edición Especial" required>
+          </div>
+          <div style="flex:1;">
+            <label style="font-size:0.85rem; font-weight:600;">Categoría:</label>
+            <select id="prod-category" class="admin-input" onchange="toggleModalCategoryFields()">
+              <option value="yerbas">Yerbas</option>
+              <option value="yerberas">Yerberas</option>
+              <option value="mates">Mates</option>
+              <option value="bombillas">Bombillas</option>
+              <option value="accesorios">Accesorios</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:0.85rem; font-weight:600;">Descripción Corta:</label>
+          <input type="text" id="prod-short-desc" class="admin-input" placeholder="Yerba mate seleccionada de calidad premium." required>
+        </div>
+
+        <!-- YERBA VERSIONS SELECTOR (Only when Categoría == 'yerbas') -->
+        <div id="yerba-versions-box" style="margin-bottom:14px; background:#f4f1ea; padding:12px 14px; border-radius:8px; border:1px solid var(--color-border);">
+          <label style="font-size:0.85rem; font-weight:700; color:var(--color-primary); display:block; margin-bottom:6px;">
+            <i class="fa-solid fa-scale-balanced" style="margin-right:5px; color:var(--color-secondary);"></i>¿Qué formatos querés mostrar para esta Yerba?
+          </label>
+          <select id="prod-yerba-versions" class="admin-input" style="font-weight:700;" onchange="toggleModalYerbaVersionFields()">
+            <option value="both">📦 Ambas versiones (1 kg y 500 g)</option>
+            <option value="1kg">📦 Solo versión 1 kg</option>
+            <option value="500g">📦 Solo versión 500 g</option>
+          </select>
+        </div>
+
+        <!-- NON-YERBA COLOR MODE SELECTOR (Only when Categoría == 'yerberas' or 'accesorios') -->
+        <div id="non-yerba-mode-box" style="display:none; margin-bottom:14px; background:#f4f1ea; padding:12px 14px; border-radius:8px; border:1px solid var(--color-border);">
+          <label style="font-size:0.85rem; font-weight:700; color:var(--color-primary); display:block; margin-bottom:6px;">
+            <i class="fa-solid fa-palette" style="margin-right:5px; color:var(--color-secondary);"></i>¿Este producto tiene varios colores?
+          </label>
+          <select id="prod-color-mode" class="admin-input" style="font-weight:700;" onchange="toggleModalNonYerbaColorMode()">
+            <option value="single">📦 Color / Modelo único</option>
+            <option value="colors">🎨 Varios colores (cada color con sus fotos)</option>
+          </select>
+        </div>
+
+        <!-- YERBA DUAL / SINGLE PANELS -->
+        <div id="yerba-variants-panels" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-bottom:16px;">
+          <!-- PANEL 1KG -->
+          <div id="modal-panel-1kg" style="background:#fbfaf8; border:1px solid var(--color-border); border-radius:10px; padding:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; padding-bottom:6px; border-bottom:2px solid var(--color-primary);">
+              <span style="font-weight:800; color:var(--color-primary); font-size:0.92rem;">Formato 1 kg</span>
+              <span style="background:var(--color-primary); color:#fff; font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:99px;">1 KG</span>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label style="font-size:0.8rem; font-weight:600;">Precio 1 kg ($ ARS):</label>
+              <input type="number" id="prod-price-1kg" class="admin-input" placeholder="Ej. 10900">
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label style="font-size:0.8rem; font-weight:600;">Imágenes para 1 kg:</label>
+              <div id="prod-images-list-1kg" style="display:flex; flex-direction:column; gap:6px; margin-top:4px;"></div>
+              <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px; font-size:0.74rem; padding:4px 10px;" onclick="addImageInput('1kg')">
+                <i class="fa-solid fa-plus"></i> Agregar otra foto (1 kg)
+              </button>
+            </div>
+
+            <div style="margin-bottom:10px; background:#fff8e1; padding:10px; border-radius:6px; border:1px solid #ffe082;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <label class="toggle-switch" style="transform:scale(0.85);">
+                  <input type="checkbox" id="prod-sale-1kg">
+                  <span class="slider" style="background-color:#ccc;"></span>
+                </label>
+                <span style="font-size:0.78rem; font-weight:700; color:#b78103;">Oferta en 1 kg</span>
+              </div>
+              <input type="number" id="prod-sale-price-1kg" class="admin-input" placeholder="Precio Oferta 1kg ($)" style="margin-top:6px; font-size:0.82rem;">
+            </div>
+
+            <div>
+              <label style="font-size:0.8rem; font-weight:600;">Stock 1 kg:</label>
+              <select id="prod-stock-1kg" class="admin-input" style="margin-top:4px; font-weight:600; font-size:0.82rem;">
+                <option value="normal">🟢 Normal</option>
+                <option value="ultimas">🔥 ¡Últimas unidades!</option>
+                <option value="sinstock">🚫 Sin stock</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PANEL 500G -->
+          <div id="modal-panel-500g" style="background:#fbfaf8; border:1px solid var(--color-border); border-radius:10px; padding:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; padding-bottom:6px; border-bottom:2px solid var(--color-secondary);">
+              <span style="font-weight:800; color:var(--color-primary); font-size:0.92rem;">Formato 500 g</span>
+              <span style="background:var(--color-secondary); color:#fff; font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:99px;">500 G</span>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label style="font-size:0.8rem; font-weight:600;">Precio 500 g ($ ARS):</label>
+              <input type="number" id="prod-price-500g" class="admin-input" placeholder="Ej. 6200">
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label style="font-size:0.8rem; font-weight:600;">Imágenes para 500 g:</label>
+              <div id="prod-images-list-500g" style="display:flex; flex-direction:column; gap:6px; margin-top:4px;"></div>
+              <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px; font-size:0.74rem; padding:4px 10px;" onclick="addImageInput('500g')">
+                <i class="fa-solid fa-plus"></i> Agregar otra foto (500 g)
+              </button>
+            </div>
+
+            <div style="margin-bottom:10px; background:#fff8e1; padding:10px; border-radius:6px; border:1px solid #ffe082;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <label class="toggle-switch" style="transform:scale(0.85);">
+                  <input type="checkbox" id="prod-sale-500g">
+                  <span class="slider" style="background-color:#ccc;"></span>
+                </label>
+                <span style="font-size:0.78rem; font-weight:700; color:#b78103;">Oferta en 500 g</span>
+              </div>
+              <input type="number" id="prod-sale-price-500g" class="admin-input" placeholder="Precio Oferta 500g ($)" style="margin-top:6px; font-size:0.82rem;">
+            </div>
+
+            <div>
+              <label style="font-size:0.8rem; font-weight:600;">Stock 500 g:</label>
+              <select id="prod-stock-500g" class="admin-input" style="margin-top:4px; font-weight:600; font-size:0.82rem;">
+                <option value="normal">🟢 Normal</option>
+                <option value="ultimas">🔥 ¡Últimas unidades!</option>
+                <option value="sinstock">🚫 Sin stock</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SINGLE PRODUCT PANEL (Only when Categoría == 'yerberas' or 'accesorios') -->
+        <div id="modal-panel-single" style="display:none; background:#fbfaf8; border:1px solid var(--color-border); border-radius:10px; padding:14px; margin-bottom:16px;">
+          <div style="margin-bottom:12px;">
+            <label style="font-size:0.85rem; font-weight:600;">Precio ($ ARS):</label>
+            <input type="number" id="prod-price-single" class="admin-input" placeholder="Ej. 11000">
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label style="font-size:0.85rem; font-weight:600;">Imágenes del Producto:</label>
+            <p style="font-size:0.75rem; color:var(--color-text-muted); margin:2px 0 8px;">La primera imagen será la portada. Podés agregar hasta 5 fotos.</p>
+            <div id="prod-images-list-single" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px; font-size:0.78rem;" onclick="addImageInput('single')">
+              <i class="fa-solid fa-plus"></i> Agregar otra foto
+            </button>
+          </div>
+
+          <div style="margin-bottom:12px; background:#fff8e1; padding:12px; border-radius:8px; border:1px solid #ffe082;">
+            <label style="font-size:0.85rem; font-weight:700; color:#b78103;">Configuración de Oferta Especial:</label>
+            <div class="flex-row" style="margin-top:8px; gap:12px;">
+              <label class="toggle-switch">
+                <input type="checkbox" id="prod-sale-single">
+                <span class="slider" style="background-color:#ccc;"></span>
+              </label>
+              <span style="font-size:0.85rem; font-weight:600; color:#333;">Activar Banner "¡Oferta!"</span>
+            </div>
+            <div style="margin-top:10px;">
+              <label style="font-size:0.8rem; font-weight:600;">Precio de Oferta ($ ARS):</label>
+              <input type="number" id="prod-sale-price-single" class="admin-input" placeholder="Ej. 9000" style="margin-top:4px;">
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:0.85rem; font-weight:600;">Estado / Banner de Stock:</label>
+            <select id="prod-stock-single" class="admin-input" style="margin-top:4px; font-weight:600; padding:10px;">
+              <option value="normal">🟢 Normal (Sin Banner)</option>
+              <option value="ultimas">🔥 ¡Últimas unidades! (Banner Rojo)</option>
+              <option value="sinstock">🚫 Sin stock / Agotado (Banner Gris)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- COLOR VARIANTS PANEL (Only when Categoría != 'yerbas' and mode == 'colors') -->
+        <div id="modal-panel-colors" style="display:none; margin-bottom:16px;">
+          <p style="font-size:0.78rem; color:var(--color-text-muted); margin-bottom:10px; background:#f9f7f2; padding:8px 12px; border-radius:6px; border-left:3px solid var(--color-secondary);">
+            <i class="fa-solid fa-circle-info" style="color:var(--color-secondary); margin-right:5px;"></i>
+            Indicá el nombre de cada color y cargá sus fotos correspondientes. Cuando el cliente elija ese color en la tienda, verá únicamente las fotos de ese color.
+          </p>
+          <div id="color-variants-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:10px; width:100%; border-style:dashed;" onclick="addColorVariantRow()">
+            <i class="fa-solid fa-plus"></i> Agregar otro color
+          </button>
+        </div>
+
+        <button type="submit" class="btn btn-dark" style="width:100%;">Guardar Producto</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT COUPON MODAL -->
+  <div id="add-coupon-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:440px;">
+      <button type="button" onclick="closeAddCouponModal()" style="position:absolute; top:15px; right:15px; background:none; border:none; font-size:1.3rem; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+      <h3 style="font-family:'Playfair Display', serif; color:var(--color-primary); margin-bottom:15px;" id="coupon-modal-title">Crear Código de Descuento</h3>
+      
+      <form id="add-coupon-form" onsubmit="handleSaveCoupon(event)">
+        <input type="hidden" id="edit-coupon-id" value="">
+        <div style="margin-bottom:12px;">
+          <label style="font-size:0.85rem; font-weight:600;">Código del Cupón (Ej. FUEL10):</label>
+          <input type="text" id="coupon-code-input" class="admin-input" placeholder="Ej. YERBA20" required style="text-transform:uppercase;" oninput="this.value = this.value.toUpperCase()">
+        </div>
+
+        <div style="margin-bottom:15px;">
+          <label style="font-size:0.85rem; font-weight:600;">Porcentaje de Descuento (%):</label>
+          <input type="number" id="coupon-discount-input" class="admin-input" placeholder="Ej. 10 para 10% de descuento" min="1" max="100" required>
+        </div>
+
+        <button type="submit" class="btn btn-dark" style="width:100%;">Guardar Cupón</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js?v=20261203_1"></script>
+</body>
+</html>

@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YERBAZO | Yerba uruguaya premium en Buenos Aires</title>
+  <title>[PRUEBAS] YERBAZO | Yerba uruguaya premium en Buenos Aires</title>
   <meta name="description" content="Yerba mate uruguaya seleccionada: Canarias, Baldo, Rei Verde, Pindaré y Verdecita. Envío gratis en Villa Devoto, Villa del Parque y Villa Pueyrredón. Pagás al recibir.">
   <meta name="theme-color" content="#0f4b25">
-  <!-- Versión de prueba: no indexar -->
+  <meta name="keywords" content="yerba mate, yerbazo, yerba uruguaya, yerba canarias, yerba baldo, yerba rei verde, yerba pindare, yerba verdecita, comprar yerba mate, yerbazo.com.ar">
   <meta name="robots" content="noindex, nofollow">
   <meta property="og:title" content="YERBAZO | Tu combustible diario">
   <meta property="og:description" content="Yerba uruguaya seleccionada desde $5.700. Envío gratis en Devoto, V. del Parque y V. Pueyrredón. Pedí por WhatsApp.">
-  <!-- Vista previa al compartir: logo de Yerbazo. Al pasar a la web real, subir img/og-logo.jpg
-       y cambiar esta URL por https://yerbazo.com.ar/img/og-logo.jpg -->
-  <meta property="og:image" content="https://raw.githubusercontent.com/ramaalonso/pruebas/main/img/og-logo.jpg">
+  <!-- Vista previa al compartir (WhatsApp, IG, etc.): logo de Yerbazo -->
+  <meta property="og:image" content="https://yerbazo.com.ar/img/og-logo.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="600">
   <meta property="og:image:height" content="600">
@@ -20,7 +19,7 @@
   <meta property="og:site_name" content="Yerbazo">
   <meta property="og:locale" content="es_AR">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/ramaalonso/pruebas/main/img/og-logo.jpg">
+  <meta name="twitter:image" content="https://yerbazo.com.ar/img/og-logo.jpg">
   <meta property="og:url" content="https://yerbazo.com.ar">
   <meta property="og:type" content="website">
 
@@ -38,18 +37,20 @@
   }
   </script>
 
-  <link rel="icon" type="image/png" href="https://yerbazo.com.ar/img/favicon.png?v=2">
-  <link rel="apple-touch-icon" href="https://yerbazo.com.ar/img/logo.webp?v=2">
+  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png?v=2">
+  <link rel="shortcut icon" href="favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="img/logo.webp?v=2">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Estilos originales de la web + capa de mejoras -->
-  <link rel="stylesheet" href="https://yerbazo.com.ar/style.css?v=20261201_1">
-  <link rel="stylesheet" href="mejoras.css?v=11">
+  <link rel="stylesheet" href="style.css?v=20261203_3">
+  <link rel="stylesheet" href="mejoras.css?v=13">
 </head>
 <body>
+  <div id="pruebas-banner" style="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483647;background:#c62828;color:#fff;font:700 13px/1.2 system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap;">🧪 PRUEBAS · no es la web real</div>
 
   <header class="header" id="main-header">
     <div class="top-bar">
@@ -60,7 +61,7 @@
 
     <div class="container header-container">
       <a href="#hero" class="brand-logo">
-        <img src="https://yerbazo.com.ar/img/logo.webp" alt="Yerbazo Logo" class="brand-img-logo" width="42" height="42">
+        <img src="img/logo.webp" alt="Yerbazo Logo" class="brand-img-logo" width="42" height="42">
         <div class="brand-info">
           <span class="brand-title">YERBAZO</span>
           <span class="brand-sub">Tu combustible diario</span>
@@ -144,6 +145,8 @@
         <button class="tab-btn" data-filter="ofertas">Ofertas</button>
         <button class="tab-btn" data-filter="yerbas">Yerbas</button>
         <button class="tab-btn" data-filter="yerberas">Yerberas</button>
+        <button class="tab-btn" data-filter="mates">Mates</button>
+        <button class="tab-btn" data-filter="bombillas">Bombillas</button>
         <button class="tab-btn" data-filter="accesorios">Accesorios</button>
       </div>
 
@@ -162,7 +165,7 @@
       <div class="products-grid" id="products-grid"></div>
 
       <!-- Próximamente: mide la demanda antes de comprar stock -->
-      <div class="coming-soon">
+      <div class="coming-soon" id="coming-soon-mates">
         <div class="coming-soon-text">
           <span class="coming-soon-tag">Próximamente</span>
           <h3>Mates y bombillas</h3>
@@ -287,7 +290,7 @@
       <div class="footer-content">
         <div class="footer-brand">
           <div class="brand-logo" style="margin-bottom:12px;">
-            <img src="https://yerbazo.com.ar/img/logo.webp" alt="Yerbazo" class="footer-logo-img" width="54" height="54" loading="lazy">
+            <img src="img/logo.webp" alt="Yerbazo" class="footer-logo-img" width="54" height="54" loading="lazy">
             <span class="brand-title light">YERBAZO</span>
           </div>
           <p style="color: rgba(236, 231, 215, 0.85); font-size:0.95rem; margin-bottom:16px;">Yerba uruguaya seleccionada, al precio justo.</p>
@@ -324,8 +327,52 @@
   </footer>
 
   <!-- Motor original de la tienda (catálogo, carrito, quiz, panel) -->
-  <script src="https://yerbazo.com.ar/app.js?v=20261201_1"></script>
+  <script src="app.js?v=20261203_3"></script>
   <!-- Mejoras de esta versión de prueba -->
-  <script src="mejoras.js?v=12"></script>
+  <script src="mejoras.js?v=15"></script>
+  <!-- Autorreparación: si el navegador o la red trajeron mal el diseño o el motor
+       de la tienda (por ejemplo, una copia vieja guardada), se vuelven a pedir con
+       una dirección nueva para saltear cualquier caché. -->
+  <script>
+  (function () {
+    var done = false;
+    function stamp(n) { return n + '?r=' + Date.now(); }
+    function styleOk(sel, prop, val) {
+      var el = document.querySelector(sel);
+      if (!el) return true;
+      try { return getComputedStyle(el)[prop] === val; } catch (e) { return true; }
+    }
+    function addCss(n) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = stamp(n);
+      document.head.appendChild(l);
+    }
+    function addJs(n, cb) {
+      var s = document.createElement('script');
+      s.src = stamp(n); s.onload = cb; s.onerror = cb;
+      document.body.appendChild(s);
+    }
+    function showError() {
+      var box = document.getElementById('catalog-count-display');
+      if (!box || window.__yerbazoAppReady) return;
+      box.innerHTML = 'No pudimos cargar los productos. ' +
+        '<a href="#" onclick="location.reload(); return false;" style="font-weight:700;text-decoration:underline;">Tocá acá para reintentar</a>' +
+        ' o pedí por <a href="https://wa.me/5491134863026" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">WhatsApp</a>.';
+    }
+    function check() {
+      if (done) return; done = true;
+      if (!styleOk('.filter-tabs', 'display', 'flex')) addCss('style.css');
+      if (!styleOk('.wa-float', 'position', 'fixed')) addCss('mejoras.css');
+      if (!window.__yerbazoAppReady) {
+        addJs('app.js', function () { addJs('mejoras.js', function () { setTimeout(showError, 2500); }); });
+      } else if (!window.__yerbazoMejorasReady) {
+        addJs('mejoras.js', function () {});
+      }
+    }
+    if (document.readyState === 'complete') setTimeout(check, 300);
+    else window.addEventListener('load', function () { setTimeout(check, 300); });
+    setTimeout(check, 6000);
+  })();
+  </script>
 </body>
 </html>

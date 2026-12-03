@@ -1,9 +1,10 @@
-# Yerbazo · versión de prueba
+# Yerbazo · PRUEBAS
 
-Prueba de mejoras para yerbazo.com.ar. Usa el `app.js` y `style.css` originales de la web (catálogo, precios y promos en vivo desde Firebase) y suma una capa de mejoras:
+Copia de la web de yerbazo.com.ar (repo ramaalonso/Yerbazo) para probar cambios antes de pasarlos a la web real.
 
-- `index.html`: hero con "Los más pedidos" y la promo vigente arriba, sección "Próximamente: mates y bombillas", textos corregidos, SEO.
-- `mejoras.css`: diseño más compacto en el celular, botón flotante de WhatsApp, estilos del nuevo test.
-- `mejoras.js`: nuevo test "¿Qué yerba elegir?", fotos livianas, carrito que no se pierde al recargar, pedido sin ventanitas emergentes, correcciones de texto.
+- Tienda: https://raw.githack.com/ramaalonso/pruebas/main/index.html
+- Panel: https://raw.githack.com/ramaalonso/pruebas/main/admin.html
 
-Nota: en esta prueba las fotos se sirven achicadas por un CDN de imágenes (wsrv.nl). En la web real conviene subir los archivos ya redimensionados.
+Seguridad: fuera de yerbazo.com.ar la tienda **lee** los productos reales de Firebase, pero el panel **nunca escribe** en Firebase. Lo que guardes en el panel de pruebas queda solo en tu navegador (localStorage), así que no toca la web real.
+
+Para pasar un cambio a la web real: copiar los archivos cambiados al repo Yerbazo **sin** las líneas marcadas como "VERSIÓN DE PRUEBAS" (banner rojo, YERBAZO_PRUEBAS, noindex).

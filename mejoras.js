@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const SITE = 'https://yerbazo.com.ar/';
+  const SITE = window.location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '');
   const WA = '5491134863026';
   const CART_KEY = 'yerbazo_cart_v1';
 
@@ -228,7 +228,7 @@
       const answers = [name, delivery];
       const origPrompt = window.prompt;
       const origOpen = window.open;
-      window.prompt = () => answers.shift() ?? '';
+      window.prompt = () => { const v = answers.shift(); return v == null ? '' : v; };
       // wa.me rompe los emojis al redirigir: se abre directo api.whatsapp.com
       window.open = (url, ...rest) => origOpen.call(window, toApiWa(url), ...rest);
       try { handleCheckout(); } finally { window.prompt = origPrompt; window.open = origOpen; }
@@ -620,22 +620,43 @@
   const origRenderProducts = window.renderProducts;
   window.renderProducts = function () {
     origRenderProducts.apply(this, arguments);
-    renderBestsellers();
-    renderPromoStrip();
+    safe(renderBestsellers);
+    safe(renderPromoStrip);
+    safe(toggleComingSoon);
   };
 
-  document.addEventListener('DOMContentLoaded', () => {
-    fitHeaderOffset();
+  // Un error en una mejora no debe frenar el resto de la tienda
+  function safe(fn) {
+    try { fn(); } catch (e) { console.warn('Mejora con error:', e); }
+  }
+
+  /* Cuando se carguen mates o bombillas desde el panel, se oculta el aviso "Próximamente" */
+  function toggleComingSoon() {
+    const box = document.getElementById('coming-soon-mates');
+    if (!box || typeof PRODUCTS === 'undefined') return;
+    const hay = PRODUCTS.some(p => p.category === 'mates' || p.category === 'bombillas');
+    box.style.display = hay ? 'none' : '';
+  }
+
+  function startMejoras() {
+    safe(fitHeaderOffset);
     window.addEventListener('resize', fitHeaderOffset);
-    setupCheckoutForm();
-    restoreCart();
-    renderBestsellers();
-    renderPromoStrip();
-    renderQuiz();
-    setupMenuAnimation();
+    safe(setupCheckoutForm);
+    safe(restoreCart);
+    safe(renderBestsellers);
+    safe(renderPromoStrip);
+    safe(renderQuiz);
+    safe(setupMenuAnimation);
     // Cerrar el menú del celular al tocar una opción
     document.querySelectorAll('#nav-menu .nav-item').forEach(a => a.addEventListener('click', () => {
-      document.getElementById('nav-menu')?.classList.remove('active');
+      const nm = document.getElementById('nav-menu');
+      if (nm) nm.classList.remove('active');
     }));
-  });
+    window.__yerbazoMejorasReady = true;
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startMejoras);
+  } else {
+    startMejoras();
+  }
 })();

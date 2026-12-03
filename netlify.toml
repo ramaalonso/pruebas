@@ -1,0 +1,35 @@
+[build]
+  publish = "."
+  command = ""
+
+# Private admin panel at yerbazo.com.ar/admin
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin/"
+  to = "/admin"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Sin redirección comodín: si falta un archivo, Netlify devuelve 404 en vez de
+# servir index.html (eso hacía que el navegador guardara HTML como si fuera CSS/JS).
+
+# El HTML nunca se guarda en caché: siempre trae las versiones nuevas de CSS/JS
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
