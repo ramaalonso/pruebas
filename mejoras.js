@@ -135,7 +135,7 @@
             <img src="${p.image}" alt="${name}" width="96" height="96" loading="eager" onerror="handleProductImgError(this)">
           </button>
           <div class="bs-info">
-            <span class="bs-name">${name}</span>
+            <span class="bs-name" data-pdp-id="${p.id}" role="link" tabindex="0">${name}</span>
             <span class="bs-size">${size}</span>
             <span class="bs-price">${sale ? `<s>${money(p.price)}</s> ` : ''}${money(priceOf(p))}</span>
           </div>
@@ -391,9 +391,9 @@
     if (!main) {
       return `
         <div class="nq-alt">
-          <img src="${p.image}" alt="${name}" loading="lazy" onerror="handleProductImgError(this)">
+          <img src="${p.image}" alt="${name}" loading="lazy" onerror="handleProductImgError(this)" data-pdp-id="${p.id}" role="link" tabindex="0">
           <div class="nq-alt-info">
-            <strong>${name}</strong>
+            <strong data-pdp-id="${p.id}" role="link" tabindex="0">${name}</strong>
             <small>${x.pr.why}</small>
             <span class="nq-alt-price">${money(priceOf(p))} · ${sizeLabel}</span>
           </div>
@@ -406,9 +406,9 @@
       <div class="nq-main">
         <span class="nq-badge">🏆 Tu yerba ideal</span>
         <div class="nq-main-body">
-          <img src="${p.image}" alt="${name}" onerror="handleProductImgError(this)">
+          <img src="${p.image}" alt="${name}" onerror="handleProductImgError(this)" data-pdp-id="${p.id}" role="link" tabindex="0">
           <div>
-            <h3>${name}</h3>
+            <h3 data-pdp-id="${p.id}" role="link" tabindex="0">${name}</h3>
             <p>${x.pr.why}</p>
             ${reasons.length ? `<ul class="nq-reasons">${reasons.map(r => `<li><i class="fa-solid fa-check"></i> ${r}</li>`).join('')}</ul>` : ''}
           </div>

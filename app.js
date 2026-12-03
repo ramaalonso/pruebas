@@ -1555,7 +1555,7 @@ function updateCartUI() {
       const itemsHtml = cart.map(item => `
         <div class="cart-item">
           <div class="cart-item-info">
-            <h4 class="cart-item-title">${item.title}</h4>
+            <h4 class="cart-item-title" data-pdp-id="${item.id}" role="link" tabindex="0" title="Ver producto">${item.title}</h4>
             <span class="cart-item-price">$${(item.price * item.qty).toLocaleString('es-AR')}</span>
           </div>
           <div class="card-qty-pill" style="transform:scale(0.85);">
