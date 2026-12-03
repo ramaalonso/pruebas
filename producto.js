@@ -723,6 +723,26 @@
       e.preventDefault(); goToProduct(e.target.getAttribute('data-pdp-id'));
     }
   });
+  // Toda la tarjeta (foto, nombre, descripción, precio) abre la ficha, salvo botones y selectores
+  function idFromCard(card) {
+    var src = card.querySelector('[onclick*="openProductModal("]');
+    var m = src && src.getAttribute('onclick').match(/openProductModal\((\d+)/);
+    if (m) return m[1];
+    if (card.getAttribute('data-id')) return card.getAttribute('data-id');
+    var box = card.querySelector('[id^="action-box-"]');
+    return box ? box.id.replace('action-box-', '') : null;
+  }
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest && e.target.closest('.product-item, .bs-card');
+    if (!card || card.closest('#product-page')) return;
+    if (e.target.closest('button, a, input, select, label, .size-pills-group, .card-qty-pill, [id^="action-box-"]')) return;
+    var id = idFromCard(card);
+    if (!id) return;
+    e.preventDefault();
+    e.stopPropagation();
+    goToProduct(id);
+  }, true);
+
   // Los links del menú (#products, #quiz…) cierran la ficha y van a la sección
   document.addEventListener('click', function (e) {
     if (!document.body.classList.contains('pdp-open')) return;

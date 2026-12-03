@@ -126,7 +126,7 @@ body.pdp-open .promo-strip { display: none !important; }
 .pdp-404-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 /* Elementos de la tienda que llevan a la ficha */
-[data-pdp-id] { cursor: pointer; }
+[data-pdp-id], .product-item, .bs-card { cursor: pointer; }
 .cart-item-title[data-pdp-id]:hover, .bs-name[data-pdp-id]:hover, .nq-main h3[data-pdp-id]:hover, .nq-alt strong[data-pdp-id]:hover { text-decoration: underline; }
 [data-pdp-id]:focus-visible, .pdp button:focus-visible, .pdp a:focus-visible, .lb button:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
 
