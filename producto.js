@@ -100,32 +100,7 @@
       .filter(function (u) { return typeof u === 'string' && u.trim(); });
     var seen = {};
     list = list.filter(function (u) { if (seen[u]) return false; seen[u] = true; return true; });
-    list = withExtraPhotos(list);
     return list.length ? list : [FALLBACK];
-  }
-  // Fotos extra por nombre: si la foto es img/<nombre>.webp y existen
-  // img/<nombre>_1.webp, img/<nombre>_2.webp…, se suman a la galería en ese
-  // orden, sin tener que cargarlas desde el panel.
-  function withExtraPhotos(list) {
-    var Yi = Y(), cat = window.YERBAZO_IMG;
-    if (!Yi || !cat) return list;
-    var keys = Object.keys(cat), out = [], used = {};
-    list.forEach(function (u) {
-      var r = Yi.lookup(u);
-      if (r) { if (used[r.key]) return; used[r.key] = true; }
-      out.push(u);
-      if (!r) return;
-      var base = r.key.replace(/\.webp$/i, '').toLowerCase();
-      keys.map(function (k) {
-        var m = k.toLowerCase().indexOf(base) === 0 && /^[ _-]\(?(\d{1,2})\)?\.webp$/i.exec(k.slice(base.length));
-        return m ? { k: k, n: +m[1] } : null;
-      }).filter(Boolean).sort(function (a, b) { return a.n - b.n; }).forEach(function (x) {
-        if (used[x.k]) return;
-        used[x.k] = true;
-        out.push(window.lightImg ? window.lightImg(x.k, 480) : x.k);
-      });
-    });
-    return out;
   }
   function isFallbackImg(u) { var d = String(u); try { d = decodeURIComponent(d); } catch (e) {} return /img\/(opt\/)?logo(-\d+)?\.webp/.test(d); }
 

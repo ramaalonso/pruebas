@@ -638,10 +638,10 @@ function loadProductsData() {
   }
 }
 
+// STATE MANAGEMENT
 // VERSIÓN DE PRUEBAS: fuera de yerbazo.com.ar se lee Firebase pero se respetan los cambios del panel de pruebas
 const YERBAZO_PRUEBAS = !/^(www\.)?yerbazo\.com\.ar$/.test(window.location.hostname);
 
-// STATE MANAGEMENT
 let cart = [];
 let appliedDiscount = 0;
 let currentFilter = 'all';

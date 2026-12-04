@@ -829,6 +829,8 @@ async function loadAdminCloudData() {
 
 async function checkAdminAuth() {
   const overlay = document.getElementById('admin-login-overlay');
+  // PRUEBAS: no se pide la contraseña real (el panel de pruebas nunca guarda en Firebase)
+  if (YERBAZO_PRUEBAS) { if (overlay) overlay.style.display = 'none'; return; }
   // Show the login while we check; hide it only if a stored session is still valid
   if (overlay) overlay.style.display = 'flex';
   const token = await getAdminIdToken();
