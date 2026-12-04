@@ -372,11 +372,6 @@
   /* ---------- 6. Checkout sin ventanitas del navegador ----------
      El original pedía nombre y forma de entrega con prompt(). Acá se
      pide en el mismo carrito y después se arma el mismo mensaje. */
-  function toApiWa(url) {
-    const m = /^https:\/\/wa\.me\/(\d+)\?text=(.*)$/.exec(String(url || ''));
-    return m ? `https://api.whatsapp.com/send?phone=${m[1]}&text=${m[2]}` : url;
-  }
-
   function setupCheckoutForm() {
     const btn = document.getElementById('checkout-btn');
     if (!btn) return;
@@ -437,11 +432,10 @@
       try { localStorage.setItem('yerbazo_co_name', name); } catch (e) {}
       const answers = [name, delivery];
       const origPrompt = window.prompt;
-      const origOpen = window.open;
       window.prompt = () => { const v = answers.shift(); return v == null ? '' : v; };
-      // wa.me rompe los emojis al redirigir: se abre directo api.whatsapp.com
-      window.open = (url, ...rest) => origOpen.call(window, toApiWa(url), ...rest);
-      try { handleCheckout(); } finally { window.prompt = origPrompt; window.open = origOpen; }
+      // El pedido se abre con wa.me, igual que antes: así WhatsApp respeta
+      // los emojis y los saltos de línea (api.whatsapp.com los rompía en iPhone).
+      try { handleCheckout(); } finally { window.prompt = origPrompt; }
     });
   }
 
