@@ -372,9 +372,21 @@
   /* ---------- 6. Checkout sin ventanitas del navegador ----------
      El original pedía nombre y forma de entrega con prompt(). Acá se
      pide en el mismo carrito y después se arma el mismo mensaje. */
+  // Algunas versiones de WhatsApp (sobre todo en compu) cambian los emojis
+  // por "�". Por las dudas se sacan del texto antes de abrir WhatsApp.
+  function waSafeText(t) {
+    return String(t)
+      .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '')   // emojis (fuera del plano básico)
+      .replace(/[\uD800-\uDFFF\uFE0E\uFE0F\u200D\u20E3]/g, '') // restos de emojis
+      .replace(/[ \t]+\n/g, '\n').replace(/[ \t]{2,}/g, ' ');
+  }
+  window.waSafeText = waSafeText;
   function toApiWa(url) {
     const m = /^https:\/\/wa\.me\/(\d+)\?text=(.*)$/.exec(String(url || ''));
-    return m ? `https://api.whatsapp.com/send?phone=${m[1]}&text=${m[2]}` : url;
+    if (!m) return url;
+    let text = m[2];
+    try { text = encodeURIComponent(waSafeText(decodeURIComponent(text))); } catch (e) {}
+    return `https://api.whatsapp.com/send?phone=${m[1]}&text=${text}`;
   }
 
   function setupCheckoutForm() {

@@ -316,7 +316,7 @@
     var out = p.stockStatus === 'sinstock';
     var vKey = variantKeyOf(g, p);
     var vLabel = (g.variantMeta && g.variantMeta[vKey] && g.variantMeta[vKey].label) || '';
-    var waText = encodeURIComponent('¡Hola Yerbazo! Tengo una consulta sobre ' + name + (vLabel ? ' (' + vLabel + ')' : '') + ' 🧉');
+    var waText = encodeURIComponent('¡Hola Yerbazo! Tengo una consulta sobre ' + name + (vLabel ? ' (' + vLabel + ')' : ''));
     var prevIdx = (keepGallery && current && current.imgs.join('|') === imgs.join('|')) ? current.idx : 0;
     current = { g: g, p: p, imgs: imgs, idx: prevIdx };
     window.__pdpQty = 1;
@@ -361,7 +361,7 @@
             '<button type="button" class="btn btn-dark pdp-add" onclick="if (!pdpAddedClick(this)) { addToCart(' + p.id + ', window.__pdpQty || 1); pdpMarkAdded(this); }">' +
               '<i class="fa-solid fa-cart-plus"></i> <span>Agregar al carrito</span></button>' +
           '</div>') +
-          (out ? '<a class="btn btn-dark pdp-add pdp-wa-out" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('¡Hola Yerbazo! Avisame cuando vuelva ' + name + ' 🧉') + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Avisame cuando vuelva</a>' : '') +
+          (out ? '<a class="btn btn-dark pdp-add pdp-wa-out" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('¡Hola Yerbazo! Avisame cuando vuelva ' + name) + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Avisame cuando vuelva</a>' : '') +
           (desc ? '<div class="pdp-desc"><h2>Descripción</h2><p>' + esc(desc) + '</p></div>' : '') +
           '<ul class="pdp-perks">' +
             '<li><i class="fa-solid fa-truck-fast"></i> Envío gratis en Devoto, V. del Parque, V. Pueyrredón y alrededores</li>' +

@@ -1682,9 +1682,9 @@ function handleCheckout() {
     deliveryMethod = rawDelivery.charAt(0).toUpperCase() + rawDelivery.slice(1);
   }
 
-  let orderMsg = `¡Hola Yerbazo! 👋 Quisiera realizar el siguiente pedido:\n\n`;
-  orderMsg += `👤 *Nombre y Apellido:* ${clientName}\n`;
-  orderMsg += `🛒 *DETALLE DEL PEDIDO:*\n`;
+  let orderMsg = `¡Hola Yerbazo! Quisiera realizar el siguiente pedido:\n\n`;
+  orderMsg += `*Nombre y Apellido:* ${clientName}\n\n`;
+  orderMsg += `*DETALLE DEL PEDIDO:*\n`;
 
   cart.forEach(item => {
     orderMsg += `• ${item.qty}x ${item.title} - $${(item.price * item.qty).toLocaleString('es-AR')}\n`;
@@ -1692,7 +1692,7 @@ function handleCheckout() {
 
   reconcileClaimedPromos();
   getClaimedGiftLines().forEach(g => {
-    orderMsg += `• 🎁 ${g.qty}x ${g.title} - REGALO (${g.promo.name})\n`;
+    orderMsg += `• ${g.qty}x ${g.title} - REGALO (${g.promo.name})\n`;
   });
 
   const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
@@ -1703,15 +1703,15 @@ function handleCheckout() {
   const usedCoupon = couponInput ? couponInput.value.trim().toUpperCase() : '';
 
   if (appliedDiscount > 0) {
-    orderMsg += `\n🏷️ *Código de Descuento Usado:* ${usedCoupon || 'Aplicado'} (-${Math.round(appliedDiscount * 100)}%)`;
-    orderMsg += `\n💵 *Monto Ahorrado:* -$${discountVal.toLocaleString('es-AR')}`;
+    orderMsg += `\n*Código de Descuento Usado:* ${usedCoupon || 'Aplicado'} (-${Math.round(appliedDiscount * 100)}%)`;
+    orderMsg += `\n*Monto Ahorrado:* -$${discountVal.toLocaleString('es-AR')}`;
   } else {
-    orderMsg += `\n🏷️ *Código de Descuento:* Ninguno`;
+    orderMsg += `\n*Código de Descuento:* Ninguno`;
   }
   
-  orderMsg += `\n💰 *PRECIO FINAL A PAGAR:* $${grandTotal.toLocaleString('es-AR')}\n`;
-  orderMsg += `\n🚚 *Envío / Retiro:* ${deliveryMethod}`;
-  orderMsg += `\n💳 *Alias:* yerbazo.ba`;
+  orderMsg += `\n*PRECIO FINAL A PAGAR:* $${grandTotal.toLocaleString('es-AR')}\n`;
+  orderMsg += `\n*Envío / Retiro:* ${deliveryMethod}`;
+  orderMsg += `\n*Alias:* yerbazo.ba`;
 
   const encodedText = encodeURIComponent(orderMsg);
   const waUrl = `https://wa.me/${YERBAZO_WHATSAPP_NUMBER}?text=${encodedText}`;
