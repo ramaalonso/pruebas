@@ -43,7 +43,7 @@ body.pdp-open .promo-strip { display: none !important; }
 .pdp-slide.loaded { animation: none; background: #fff; }
 .pdp-slide img { width: 100%; height: 100%; object-fit: contain; display: block; opacity: 0; transition: opacity .35s ease, transform .25s ease; -webkit-user-drag: none; user-select: none; }
 .pdp-slide.loaded img { opacity: 1; }
-.pdp-lqip { position: absolute; inset: 0; background: center / contain no-repeat; filter: blur(14px); transform: scale(1.06); opacity: 1; transition: opacity .4s ease; pointer-events: none; }
+.pdp-lqip { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: center / contain no-repeat; filter: blur(14px); transform: scale(1.06); opacity: 1; transition: opacity .4s ease; pointer-events: none; }
 .pdp-slide img { position: relative; }
 .pdp-slide.loaded .pdp-lqip { opacity: 0; }
 .pdp-slide.zooming img { transform: scale(2); transition: opacity .35s ease, transform .1s ease; }
@@ -135,9 +135,9 @@ body.pdp-open .promo-strip { display: none !important; }
 
 /* ---------- Visor a pantalla completa ---------- */
 html.lb-lock, html.lb-lock body { overflow: hidden !important; }
-.lb { position: fixed; inset: 0; z-index: 100000; background: rgba(12, 18, 14, .96); opacity: 0; transition: opacity .2s ease; touch-action: none; }
+.lb { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100000; background: rgba(12, 18, 14, .96); opacity: 0; transition: opacity .2s ease; touch-action: none; }
 .lb.open { opacity: 1; }
-.lb-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; cursor: zoom-out; }
+.lb-stage { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; cursor: zoom-out; }
 .lb-img { max-width: 92vw; max-height: 86vh; max-height: 86dvh; object-fit: contain; user-select: none; -webkit-user-drag: none; cursor: zoom-in; will-change: transform; opacity: 0; }
 .lb-img.in { animation: lbIn .25s ease forwards; }
 .lb.zoomed .lb-img { cursor: grab; }
@@ -192,3 +192,11 @@ html.lb-lock, html.lb-lock body { overflow: hidden !important; }
   .pdp, .lb, .lb-img.in, .pdp-slide img { animation: none !important; transition: none !important; }
   .lb-img { opacity: 1; }
 }
+
+/* ---------- Navegadores viejos sin aspect-ratio (clase no-ar, ver producto.js) ---------- */
+.no-ar .pdp-main.skel { height: 0; padding-top: 125%; }
+.no-ar .pdp-slide { height: 0; padding-top: 125%; max-height: none; }
+.no-ar .pdp-slide img { position: absolute; top: 0; left: 0; }
+.no-ar .pdp-thumb { height: 95px; }
+.no-ar .pdp-rel-img { position: relative; height: 0; padding-top: 125%; }
+.no-ar .pdp-rel-img img { position: absolute; top: 0; left: 0; }

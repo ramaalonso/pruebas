@@ -2223,6 +2223,7 @@ function setupEventListeners() {
   });
 
   const sections = document.querySelectorAll('section[id]');
+  if (!('IntersectionObserver' in window)) return; // navegadores muy viejos: sin resaltado del menú
   const scrollSpyObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -2268,6 +2269,7 @@ function handleInitialHashNavigation() {
 // SCROLL REVEAL OBSERVER
 function initScrollReveal() {
   const reveals = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { reveals.forEach(el => el.classList.add('active')); return; }
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {

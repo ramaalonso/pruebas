@@ -11,6 +11,12 @@
 (function () {
   'use strict';
 
+  // Navegadores viejos (iPhone con iOS 14 o anterior, Chrome < 88) no entienden
+  // aspect-ratio: con esta clase producto.css usa otra forma de dar la proporción.
+  try {
+    if (!(window.CSS && CSS.supports && CSS.supports('aspect-ratio', '1 / 1'))) document.documentElement.className += ' no-ar';
+  } catch (e) { document.documentElement.className += ' no-ar'; }
+
   var PARAM = 'producto';
   var WA = '5491134863026';
   var cloudDone = false;
@@ -380,7 +386,12 @@
     var n = current.imgs.length;
     i = (i + n) % n;
     current.idx = i;
-    t.scrollTo({ left: i * t.clientWidth, behavior: smooth === false ? 'auto' : 'smooth' });
+    // Safari/Chrome viejos no tienen scrollTo con opciones en elementos
+    if (typeof t.scrollTo === 'function' && 'scrollBehavior' in document.documentElement.style) {
+      t.scrollTo({ left: i * t.clientWidth, behavior: smooth === false ? 'auto' : 'smooth' });
+    } else {
+      t.scrollLeft = i * t.clientWidth;
+    }
     syncIndicators();
   }
   function syncIndicators() {
