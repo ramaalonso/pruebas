@@ -11106,17 +11106,17 @@ export const RAW_SNAPSHOT_DATA: Record<string, any> = {
    ],
    [
     "Cliente 52",
-    "Tato rubio",
+    "Un amigo",
     ""
    ],
    [
     "Cliente 115",
-    "Juanse",
+    "Un amigo",
     ""
    ],
    [
     "Cliente 152",
-    "YB-2026-4909",
+    "Un amigo",
     ""
    ],
    [
@@ -11141,7 +11141,7 @@ export const RAW_SNAPSHOT_DATA: Record<string, any> = {
    ],
    [
     "Cliente 65",
-    "Mate Bestard",
+    "Un amigo",
     ""
    ],
    [
@@ -11196,7 +11196,7 @@ export const RAW_SNAPSHOT_DATA: Record<string, any> = {
    ],
    [
     "Cliente 118",
-    "Dante Resta",
+    "Un amigo",
     ""
    ],
    [
@@ -11251,7 +11251,7 @@ export const RAW_SNAPSHOT_DATA: Record<string, any> = {
    ],
    [
     "Cliente 124",
-    "Lao",
+    "Un amigo",
     ""
    ],
    [
@@ -11281,7 +11281,7 @@ export const RAW_SNAPSHOT_DATA: Record<string, any> = {
    ],
    [
     "Cliente 127",
-    "Dante Resta",
+    "Un amigo",
     ""
    ],
    [
@@ -11291,7 +11291,7 @@ export const RAW_SNAPSHOT_DATA: Record<string, any> = {
    ],
    [
     "Cliente 23",
-    "Ferrari",
+    "Un amigo",
     ""
    ],
    [
@@ -11311,12 +11311,12 @@ export const RAW_SNAPSHOT_DATA: Record<string, any> = {
    ],
    [
     "Cliente 129",
-    "Lao",
+    "Un amigo",
     ""
    ],
    [
     "Cliente 56",
-    "Henry",
+    "Un amigo",
     ""
    ],
    [
@@ -11406,7 +11406,7 @@ export const RAW_SNAPSHOT_DATA: Record<string, any> = {
    ],
    [
     "Cliente 142",
-    "Henry",
+    "Un amigo",
     ""
    ],
    [
@@ -11431,7 +11431,7 @@ export const RAW_SNAPSHOT_DATA: Record<string, any> = {
    ],
    [
     "Cliente 145",
-    "Primo de Dica (amigo conde)",
+    "Un amigo",
     ""
    ],
    [
@@ -11446,7 +11446,7 @@ export const RAW_SNAPSHOT_DATA: Record<string, any> = {
    ],
    [
     "Cliente 148",
-    "Nahuel Paganini",
+    "Un amigo",
     ""
    ],
    [
@@ -11461,7 +11461,7 @@ export const RAW_SNAPSHOT_DATA: Record<string, any> = {
    ],
    [
     "Cliente 151",
-    "Santa",
+    "Un amigo",
     ""
    ]
   ]

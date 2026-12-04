@@ -683,7 +683,7 @@ function getCurrentBaseRawData(): any {
 export async function sendToGoogleAppsScript(payload: Record<string, any>): Promise<{ ok: boolean; message: string }> {
   if (PRUEBAS) {
     // PRUEBAS: nunca escribe en la planilla real
-    return { ok: false, message: 'Versión de pruebas: el pedido quedó guardado solo en este navegador (no se tocó la planilla).' };
+    return { ok: false, message: 'modo pruebas, no se tocó la planilla' };
   }
   let scriptUrl = getAppsScriptUrl();
   if (!scriptUrl) {

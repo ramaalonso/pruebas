@@ -408,7 +408,8 @@ export const FullScreenOrderModal: React.FC<FullScreenOrderModalProps> = ({
   }, [coincidenBusqueda]);
 
   const filteredCatalog = useMemo(() => {
-    const tokens = normalizarBusqueda(productSearch).split(' ').filter(Boolean);
+    const consulta = normalizarBusqueda(productSearch);
+    const tokens = consulta.split(' ').filter(Boolean);
     const primero = tokens[0] || '';
     const enPedido = new Set(orderItems.map(i => normalizarBusqueda(i.producto)));
     return coincidenBusqueda
@@ -416,6 +417,8 @@ export const FullScreenOrderModal: React.FC<FullScreenOrderModalProps> = ({
       .map(x => {
         let score = x.pop;
         if (primero && (x.nombreN.startsWith(primero) || x.nombreN.includes(' ' + primero))) score += 100000;
+        // Si lo escrito es el nombre exacto (sin tildes), va primero: "torpedo clasico" no trae "Torpedo Clásico Repujado"
+        if (consulta && x.nombreN === consulta) score += 1000000;
         const sinStock = x.p.restantes <= 0 && !enPedido.has(x.nombreN);
         return { p: x.p, score, sinStock };
       })
