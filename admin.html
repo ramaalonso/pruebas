@@ -261,44 +261,6 @@
       color: #fff;
       border-color: var(--color-primary);
     }
-
-    /* ---------- Buscador de productos (rápido y cómodo en el celular) ---------- */
-    .pf-bar { position: sticky; top: var(--admin-top, 76px); z-index: 50; background: #fff; margin: 0 -24px 8px; padding: 12px 24px 10px; border-bottom: 1px solid var(--color-border); box-shadow: 0 6px 12px -10px rgba(0,0,0,.25); }
-    .pf-search { position: relative; }
-    .pf-search > i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; }
-    #pf-q { width: 100%; box-sizing: border-box; font-size: 16px; padding: 12px 44px 12px 40px; border: 2px solid var(--color-border); border-radius: 12px; background: #faf8f3; outline: none; -webkit-appearance: none; appearance: none; }
-    #pf-q:focus { border-color: var(--color-primary); background: #fff; }
-    #pf-q::-webkit-search-cancel-button { display: none; }
-    .pf-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: #ece7dc; color: var(--color-primary); cursor: pointer; }
-    .pf-clear[hidden] { display: none; }
-    .pf-chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
-    .pf-chips::-webkit-scrollbar { display: none; }
-    .pf-chips .btn { flex: 0 0 auto; white-space: nowrap; border-radius: 999px; padding: 7px 12px; font-size: .82rem; border: 1px solid var(--color-border); background: #f4f1ea; color: var(--color-primary); }
-    .pf-chips .btn.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
-    .pf-chips .btn.pf-zero:not(.active) { opacity: .45; }
-    .pf-n { display: inline-block; min-width: 18px; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: rgba(0,0,0,.08); font-size: .72rem; font-weight: 800; text-align: center; }
-    .pf-chips .btn.active .pf-n { background: rgba(255,255,255,.22); }
-    .pf-sep { flex: 0 0 1px; background: var(--color-border); margin: 4px 2px; }
-    .pf-count { margin-top: 8px; font-size: .8rem; font-weight: 700; color: var(--color-text-muted); }
-    #admin-products-table-body tr.pf-hide { display: none !important; }
-    #admin-products-table-body tr.pf-only { box-shadow: inset 4px 0 0 var(--color-secondary); background: #fffaf0; }
-    .pf-empty td { text-align: center; padding: 30px 10px !important; color: var(--color-text-muted); }
-    .pf-empty .btn { margin-top: 10px; }
-    /* En el celular style.css pone overflow hidden en html y body y eso rompe la barra fija */
-    @media (max-width: 768px) { body.admin-body { overflow-x: clip !important; } }
-    @media (max-width: 760px) {
-      .admin-card { padding: 16px; }
-      .pf-bar { margin: 0 -16px 8px; padding: 10px 16px 8px; }
-      #products-section .admin-table thead { display: none; }
-      #products-section .admin-table, #products-section .admin-table tbody { display: block; width: 100%; }
-      #admin-products-table-body tr { display: block; border: 1px solid var(--color-border); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
-      #admin-products-table-body td { display: block; border: 0; padding: 6px 0; }
-      #admin-products-table-body td[data-label]::before { content: attr(data-label); display: block; font-size: .68rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 3px; }
-      #admin-products-table-body td:nth-child(1), #admin-products-table-body td:nth-child(2) { display: inline-block; vertical-align: middle; width: auto; margin-right: 10px; }
-      #admin-products-table-body td:nth-child(1)::before, #admin-products-table-body td:nth-child(2)::before { display: none; }
-      #admin-products-table-body .price-input { width: 100%; max-width: 160px; }
-      #admin-products-table-body tr.pf-empty { border: 0; box-shadow: none; }
-    }
   </style>
 </head>
 <body class="admin-body">
@@ -365,26 +327,16 @@
         </div>
       </div>
 
-      <!-- Buscador y filtros de productos -->
-      <div class="pf-bar" id="pf-bar">
-        <div class="pf-search">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input id="pf-q" type="search" placeholder="Buscar producto (ej: canarias, mate, 500)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar producto">
-          <button id="pf-clear" type="button" class="pf-clear" aria-label="Borrar búsqueda" hidden><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="pf-chips" aria-label="Filtrar">
-          <button class="btn btn-sm admin-cat-btn active" id="admin-cat-all" onclick="filterAdminProducts('all')">Todos</button>
-          <button class="btn btn-sm admin-cat-btn" id="admin-cat-yerbas" onclick="filterAdminProducts('yerbas')">Yerbas</button>
-          <button class="btn btn-sm admin-cat-btn" id="admin-cat-mates" onclick="filterAdminProducts('mates')">Mates</button>
-          <button class="btn btn-sm admin-cat-btn" id="admin-cat-bombillas" onclick="filterAdminProducts('bombillas')">Bombillas</button>
-          <button class="btn btn-sm admin-cat-btn" id="admin-cat-yerberas" onclick="filterAdminProducts('yerberas')">Yerberas</button>
-          <button class="btn btn-sm admin-cat-btn" id="admin-cat-accesorios" onclick="filterAdminProducts('accesorios')">Accesorios</button>
-          <button class="btn btn-sm admin-cat-btn" id="admin-cat-ofertas" onclick="filterAdminProducts('ofertas')">Ofertas</button>
-          <span class="pf-sep" aria-hidden="true"></span>
-          <button class="btn btn-sm pf-stock-btn" data-stock="ultimas" onclick="setAdminStockFilter('ultimas')">🔥 Últimas</button>
-          <button class="btn btn-sm pf-stock-btn" data-stock="sinstock" onclick="setAdminStockFilter('sinstock')">🚫 Sin stock</button>
-        </div>
-        <div class="pf-count" id="pf-count" aria-live="polite"></div>
+      <!-- Admin Category Filter Bar -->
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px; flex-wrap:wrap; background:#f4f1ea; padding:10px 14px; border-radius:8px;">
+        <span style="font-size:0.85rem; font-weight:700; color:var(--color-primary); margin-right:4px;"><i class="fa-solid fa-filter"></i> Filtrar Categoría:</span>
+        <button class="btn btn-sm admin-cat-btn active" id="admin-cat-all" onclick="filterAdminProducts('all')">Todos</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-ofertas" onclick="filterAdminProducts('ofertas')">Ofertas</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-yerbas" onclick="filterAdminProducts('yerbas')">Yerbas</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-yerberas" onclick="filterAdminProducts('yerberas')">Yerberas</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-mates" onclick="filterAdminProducts('mates')">Mates</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-bombillas" onclick="filterAdminProducts('bombillas')">Bombillas</button>
+        <button class="btn btn-sm admin-cat-btn" id="admin-cat-accesorios" onclick="filterAdminProducts('accesorios')">Accesorios</button>
       </div>
 
       <div style="overflow-x:auto;">
@@ -725,7 +677,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=20261204_1"></script>
+  <script src="admin.js?v=20261203_1"></script>
   <div id="pruebas-banner" style="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483647;background:#c62828;color:#fff;font:700 13px/1.2 system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap;">🧪 PRUEBAS · no es la web real</div>
 </body>
 </html>
