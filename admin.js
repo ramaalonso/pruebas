@@ -1035,7 +1035,8 @@ function filterAdminProducts(cat) {
   document.querySelectorAll('.admin-cat-btn').forEach(btn => btn.classList.remove('active'));
   const activeBtn = document.getElementById(`admin-cat-${cat}`);
   if (activeBtn) activeBtn.classList.add('active');
-  renderAdminProductsTable();
+  // Ya no se vuelve a dibujar la tabla: se ocultan filas (así no se pierde lo que estabas editando)
+  applyAdminProductFilters();
 }
 
 function handleTableVersionChange(groupKey, val) {
@@ -1074,28 +1075,20 @@ function renderAdminProductsTable() {
 
   const allGroups = buildAdminProductGroups(adminProducts);
 
-  const filtered = allGroups.filter(g => {
-    const vars = Object.values(g.variants);
-    if (currentAdminCategoryFilter === 'all') return true;
-    if (currentAdminCategoryFilter === 'yerbas') return g.isYerba;
-    if (currentAdminCategoryFilter === 'yerberas') return !g.isYerba && g.category === 'yerberas';
-    if (currentAdminCategoryFilter === 'mates') return !g.isYerba && g.category === 'mates';
-    if (currentAdminCategoryFilter === 'bombillas') return !g.isYerba && g.category === 'bombillas';
-    if (currentAdminCategoryFilter === 'accesorios') return !g.isYerba && (g.category === 'accesorios' || g.category === 'otros');
-    if (currentAdminCategoryFilter === 'ofertas') {
-      return vars.some(v => (v.isSale && v.salePrice && v.salePrice > 0) || v.category === 'ofertas');
-    }
-    return true;
-  });
+  // Se dibujan TODOS los productos; la categoría y la búsqueda solo muestran u ocultan filas
+  const filtered = allGroups;
+  adminGroupsByKey = {};
+  allGroups.forEach(g => { adminGroupsByKey[g.groupKey] = g; });
 
   if (filtered.length === 0) {
     tbody.innerHTML = `
       <tr>
         <td colspan="9" style="text-align:center; padding:30px; color:var(--color-text-muted);">
-          No hay productos en esta categoría. Hacé clic en <strong>"+ Agregar Producto"</strong> para añadir uno.
+          Todavía no hay productos. Hacé clic en <strong>"+ Agregar Producto"</strong> para añadir uno.
         </td>
       </tr>
     `;
+    applyAdminProductFilters();
     return;
   }
 
@@ -1429,8 +1422,147 @@ function renderAdminProductsTable() {
       </td>
     </tr>
     `;
-  }).join('');
+  }).join('') + `<tr id="pf-empty" class="pf-empty" hidden><td colspan="9">No encontré productos con esa búsqueda.<br><button type="button" class="btn btn-outline btn-sm" onclick="clearAdminProductSearch()">Ver todos</button></td></tr>`;
+  labelAdminTableCells();
+  applyAdminProductFilters();
 }
+
+/* ---------- Buscador de productos del panel ----------
+   Busca por nombre, categoría, tamaño o color (sin importar tildes ni
+   mayúsculas) y se combina con los botones de categoría y de estado. */
+let adminGroupsByKey = {};
+let adminStockFilter = 'all';
+function normAdminText(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+}
+function adminGroupInCategory(g, cat) {
+  const vars = Object.values(g.variants || {});
+  if (cat === 'all') return true;
+  if (cat === 'yerbas') return g.isYerba;
+  if (cat === 'yerberas') return !g.isYerba && g.category === 'yerberas';
+  if (cat === 'mates') return !g.isYerba && g.category === 'mates';
+  if (cat === 'bombillas') return !g.isYerba && g.category === 'bombillas';
+  if (cat === 'accesorios') return !g.isYerba && (g.category === 'accesorios' || g.category === 'otros');
+  if (cat === 'ofertas') return vars.some(v => (v.isSale && v.salePrice && v.salePrice > 0) || v.category === 'ofertas');
+  return true;
+}
+function adminGroupStock(g) {
+  const vars = Object.values(g.variants || {});
+  return {
+    sinstock: vars.some(v => v.stockStatus === 'sinstock'),
+    ultimas: vars.some(v => v.stockStatus === 'ultimas' || v.isUrgent)
+  };
+}
+function adminGroupSearchText(g) {
+  const vars = Object.values(g.variants || {});
+  const catNames = { yerbas: 'yerba yerbas', yerberas: 'yerbera yerberas', mates: 'mate mates', bombillas: 'bombilla bombillas', accesorios: 'accesorio accesorios' };
+  const parts = [g.baseTitle, g.groupKey, catNames[g.isYerba ? 'yerbas' : g.category] || g.category];
+  vars.forEach(v => { parts.push(v.title, v.color, v.weight, v.badge); });
+  if (g.isYerba) parts.push(Object.keys(g.variants).join(' '), '1 kg 1kg', g.variants['500g'] ? '500 g 500g medio' : '');
+  return normAdminText(parts.filter(Boolean).join(' '));
+}
+function applyAdminProductFilters() {
+  const tbody = document.getElementById('admin-products-table-body');
+  if (!tbody) return;
+  const qEl = document.getElementById('pf-q');
+  const q = normAdminText(qEl ? qEl.value : '');
+  const tokens = q ? q.split(' ') : [];
+  const rows = tbody.querySelectorAll('tr[data-group-key]');
+  const catCount = {};
+  let shown = 0, total = 0, lastShown = null;
+  rows.forEach(tr => {
+    const g = adminGroupsByKey[tr.getAttribute('data-group-key')];
+    if (!g) return;
+    total++;
+    // Lo escrito en la fila (por si cambiaste el nombre y todavía no guardaste) también cuenta
+    const titleInput = tr.querySelector('input[id^="title-"]');
+    const text = adminGroupSearchText(g) + ' ' + normAdminText(titleInput ? titleInput.value : '');
+    const st = adminGroupStock(g);
+    const matchQ = tokens.every(t => text.indexOf(t) !== -1);
+    const matchStock = adminStockFilter === 'all' || st[adminStockFilter];
+    ['all', 'ofertas', 'yerbas', 'yerberas', 'mates', 'bombillas', 'accesorios'].forEach(c => {
+      if (matchQ && matchStock && adminGroupInCategory(g, c)) catCount[c] = (catCount[c] || 0) + 1;
+    });
+    const show = matchQ && matchStock && adminGroupInCategory(g, currentAdminCategoryFilter);
+    tr.classList.toggle('pf-hide', !show);
+    tr.classList.remove('pf-only');
+    if (show) { shown++; lastShown = tr; }
+  });
+  document.querySelectorAll('.admin-cat-btn').forEach(btn => {
+    const c = btn.id.replace('admin-cat-', '');
+    let n = btn.querySelector('.pf-n');
+    if (!n) { n = document.createElement('span'); n.className = 'pf-n'; btn.appendChild(n); }
+    n.textContent = catCount[c] || 0;
+    btn.classList.toggle('pf-zero', !catCount[c]);
+  });
+  const empty = document.getElementById('pf-empty');
+  if (empty) empty.hidden = !(total > 0 && shown === 0);
+  const count = document.getElementById('pf-count');
+  if (count) count.textContent = (shown === total) ? `${total} productos` : `${shown} de ${total} productos`;
+  const clear = document.getElementById('pf-clear');
+  if (clear) clear.hidden = !q;
+  if (shown === 1 && (q || adminStockFilter !== 'all') && lastShown) lastShown.classList.add('pf-only');
+  try { sessionStorage.setItem('yerbazo_admin_q', qEl ? qEl.value : ''); } catch (e) {}
+}
+function clearAdminProductSearch() {
+  const qEl = document.getElementById('pf-q');
+  if (qEl) qEl.value = '';
+  adminStockFilter = 'all';
+  document.querySelectorAll('.pf-stock-btn').forEach(b => b.classList.toggle('active', b.dataset.stock === 'all'));
+  filterAdminProducts('all');
+  if (qEl) qEl.focus();
+}
+function setAdminStockFilter(val) {
+  adminStockFilter = (adminStockFilter === val) ? 'all' : val;
+  document.querySelectorAll('.pf-stock-btn').forEach(b => b.classList.toggle('active', b.dataset.stock === adminStockFilter && val !== 'all'));
+  applyAdminProductFilters();
+}
+// En el celular la tabla se ve como tarjetas: cada dato lleva su título
+function labelAdminTableCells() {
+  const ths = Array.from(document.querySelectorAll('#products-section .admin-table thead th')).map(th => th.textContent.trim());
+  document.querySelectorAll('#admin-products-table-body tr[data-group-key]').forEach(tr => {
+    Array.from(tr.children).forEach((td, i) => { if (ths[i]) td.setAttribute('data-label', ths[i]); });
+  });
+}
+function setupAdminProductSearch() {
+  const qEl = document.getElementById('pf-q');
+  if (!qEl || qEl.__ready) return;
+  qEl.__ready = true;
+  try { qEl.value = sessionStorage.getItem('yerbazo_admin_q') || ''; } catch (e) {}
+  let t = null;
+  qEl.addEventListener('input', () => { clearTimeout(t); t = setTimeout(applyAdminProductFilters, 80); });
+  qEl.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { qEl.value = ''; applyAdminProductFilters(); }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const first = document.querySelector('#admin-products-table-body tr[data-group-key]:not(.pf-hide)');
+      if (first) { first.scrollIntoView({ block: 'center' }); qEl.blur(); }
+    }
+  });
+  const clear = document.getElementById('pf-clear');
+  if (clear) clear.addEventListener('click', () => { qEl.value = ''; applyAdminProductFilters(); qEl.focus(); });
+  // Tecla "/" para ir al buscador (en la compu)
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey) return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    const sec = document.getElementById('products-section');
+    if (sec && sec.style.display === 'none') return;
+    e.preventDefault(); qEl.focus();
+  });
+  // El encabezado del panel es fijo y en el celular ocupa más: que no tape nada
+  const fitTop = () => {
+    const h = document.querySelector('.admin-header');
+    const hh = h ? h.offsetHeight : 80;
+    document.documentElement.style.setProperty('--admin-top', hh + 'px');
+    document.body.style.paddingTop = (hh + 14) + 'px';
+  };
+  fitTop();
+  window.addEventListener('resize', fitTop);
+  applyAdminProductFilters();
+}
+document.addEventListener('DOMContentLoaded', setupAdminProductSearch);
+if (document.readyState !== 'loading') setupAdminProductSearch();
 
 function rebuildProductsFromGroupsOrder(groupsList) {
   const newList = [];
