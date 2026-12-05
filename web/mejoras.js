@@ -858,7 +858,7 @@
       box.className = 'mate-unico mate-unico--catalogo';
       box.innerHTML = '<i class="fa-solid fa-seedling" aria-hidden="true"></i>' +
         '<div><strong>No hay dos mates iguales</strong>' +
-        '<p>La calabaza es un fruto y cada una crece a su manera. Por eso cada mate es único.</p></div>';
+        '<p>La calabaza es un fruto y cada una crece a su manera, igual que la veta de la madera. Por eso cada mate es único.</p></div>';
       grid.parentNode.insertBefore(box, grid);
     }
     box.hidden = false;

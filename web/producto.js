@@ -307,13 +307,18 @@
       }).join('') + '</div></div>';
   }
 
-  /* Cartel discreto en la ficha de los mates: cada calabaza es distinta */
-  var UNICO_HTML =
-    '<aside class="mate-unico">' +
+  /* Cartel discreto en la ficha de los mates: cada pieza natural es distinta */
+  function unicoHtml(p) {
+    var txt = ((p.title || '') + ' ' + (p.fullDesc || '') + ' ' + (p.shortDesc || '')).toLowerCase();
+    var madera = /madera|algarrobo|palo santo/.test(txt) && !/calabaza/.test(txt);
+    var cuerpo = madera
+      ? 'Está hecho en madera natural, y cada pieza tiene su propia veta y color. Por eso el tuyo es único y puede variar un poco respecto de la foto.'
+      : 'La calabaza es un fruto y cada una crece a su manera. Por eso cada mate tiene su propia forma, veta y color: el tuyo es único y puede variar un poco respecto de la foto.';
+    return '<aside class="mate-unico">' +
       '<i class="fa-solid fa-seedling" aria-hidden="true"></i>' +
-      '<div><strong>No hay dos mates iguales</strong>' +
-      '<p>La calabaza es un fruto y cada una crece a su manera. Por eso cada mate tiene su propia forma, veta y color: el tuyo es único y puede variar un poco respecto de la foto.</p></div>' +
+      '<div><strong>No hay dos mates iguales</strong><p>' + cuerpo + '</p></div>' +
     '</aside>';
+  }
 
   function render(g, p, keepGallery) {
     var name = (g.isYerba || g.isColorGroup) ? g.baseTitle : (p.title || g.baseTitle || 'Producto');
@@ -371,7 +376,7 @@
           '</div>') +
           (out ? '<a class="btn btn-dark pdp-add pdp-wa-out" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('¡Hola Yerbazo! Avisame cuando vuelva ' + name + ' 🧉') + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Avisame cuando vuelva</a>' : '') +
           (desc ? '<div class="pdp-desc"><h2>Descripción</h2><p>' + esc(desc) + '</p></div>' : '') +
-          (cat.key === 'mates' ? UNICO_HTML : '') +
+          (cat.key === 'mates' ? unicoHtml(p) : '') +
           '<ul class="pdp-perks">' +
             '<li><i class="fa-solid fa-truck-fast"></i> Envío gratis en Devoto, V. del Parque, V. Pueyrredón y alrededores</li>' +
             '<li><i class="fa-solid fa-store"></i> Retiro gratis en Devoto o UADE</li>' +
