@@ -92,7 +92,7 @@
   function categoryLabel(g, p) {
     if (g.isYerba) return { key: 'yerbas', label: 'Yerbas' };
     var c = p.category;
-    var labels = { yerberas: 'Yerberas', mates: 'Mates', bombillas: 'Bombillas', accesorios: 'Accesorios', otros: 'Accesorios' };
+    var labels = { yerberas: 'Yerberas', mates: 'Mates', bombillas: 'Bombillas', materas: 'Materas', accesorios: 'Accesorios', otros: 'Accesorios' };
     return { key: c === 'otros' ? 'accesorios' : c, label: labels[c] || 'Accesorios' };
   }
   function imagesOf(p) {

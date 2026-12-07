@@ -820,7 +820,7 @@ function guessColorHex(colorName) {
 
 function isYerbaProduct(p) {
   if (!p) return false;
-  if (['yerberas', 'mates', 'bombillas', 'accesorios', 'otros'].includes(p.category)) return false;
+  if (['yerberas', 'mates', 'bombillas', 'materas', 'accesorios', 'otros'].includes(p.category)) return false;
   return p.category === 'yerbas' || p.category === '1kg' || p.category === '500g' || /\b(1\s*kg|500\s*g)\b/i.test(p.title || '');
 }
 
@@ -1828,7 +1828,7 @@ function renderQuizResult(opt) {
 
   if (matchingProducts.length === 0 && opt.resultName) {
     const cleanName = opt.resultName.toLowerCase();
-    matchingProducts = PRODUCTS.filter(p => p.title.toLowerCase().includes(cleanName) && !['yerberas', 'mates', 'bombillas', 'accesorios'].includes(p.category));
+    matchingProducts = PRODUCTS.filter(p => p.title.toLowerCase().includes(cleanName) && !['yerberas', 'mates', 'bombillas', 'materas', 'accesorios'].includes(p.category));
   }
 
   if (matchingProducts.length === 0) {
