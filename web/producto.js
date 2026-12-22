@@ -170,8 +170,20 @@
 
   var baseTitle = document.title;
 
+  // Dirección oficial de cada ficha para Google: /producto/<nombre>/ si existe
+  // (lista en paginas-producto.js), y si no, la propia ficha.
+  function setCanonical(slug) {
+    var base = 'https://yerbazo.com.ar/';
+    var paginas = window.YERBAZO_PAGINAS || [];
+    var href = !slug ? base : (paginas.indexOf(slug) >= 0 ? base + 'producto/' + slug + '/' : base + '?' + PARAM + '=' + encodeURIComponent(slug));
+    var l = document.querySelector('link[rel="canonical"]');
+    if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.appendChild(l); }
+    l.href = href;
+  }
+
   function route(isNew) {
     var r = readRoute();
+    setCanonical(r && r.slug);
     var el = ensureView();
     if (!r) {
       if (!el.hidden) {

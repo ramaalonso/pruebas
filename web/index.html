@@ -1,15 +1,22 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
-  <!-- VERSIÓN DE PRUEBAS: no copiar a Yerbazo -->
-  <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>[PRUEBAS] YERBAZO | Yerba uruguaya premium en Buenos Aires</title>
-  <meta name="description" content="Yerba mate uruguaya seleccionada: Canarias, Baldo, Rei Verde, Pindaré y Verdecita. Envío gratis en Villa Devoto, Villa del Parque y Villa Pueyrredón. Pagás al recibir.">
+  <title>[PRUEBAS] Yerbazo | Yerba uruguaya, mates y bombillas en Buenos Aires</title>
+  <meta name="description" content="Yerbazo: yerba uruguaya (Canarias, Baldo, Rei Verde), mates torpedo e imperiales, bombillas y bombillones. Envío gratis en Villa Devoto y zona. Pagás al recibir.">
   <meta name="theme-color" content="#0f4b25">
-  <meta name="keywords" content="yerba mate, yerbazo, yerba uruguaya, yerba canarias, yerba baldo, yerba rei verde, yerba pindare, yerba verdecita, comprar yerba mate, yerbazo.com.ar">
-  <meta name="robots" content="index, follow">
+  <!-- VERSIÓN DE PRUEBAS: no copiar a Yerbazo -->
+<meta name="robots" content="noindex, nofollow">
+  <!-- Dirección oficial para Google. Las fichas (?producto=…) apuntan a su página
+       propia, /producto/<nombre>/, desde producto.js. -->
+  <script>
+  if (!/[?&]producto=/.test(location.search)) {
+    var canon = document.createElement('link');
+    canon.rel = 'canonical'; canon.href = 'https://yerbazo.com.ar/';
+    document.head.appendChild(canon);
+  }
+  </script>
   <meta property="og:title" content="YERBAZO | Tu combustible diario">
   <meta property="og:description" content="Yerba uruguaya seleccionada desde $5.700. Envío gratis en Devoto, V. del Parque y V. Pueyrredón. Pedí por WhatsApp.">
   <!-- Vista previa al compartir (WhatsApp, IG, etc.): logo de Yerbazo -->
@@ -28,14 +35,33 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Store",
-    "name": "Yerbazo",
-    "image": "https://yerbazo.com.ar/img/logo.webp",
-    "url": "https://yerbazo.com.ar",
-    "telephone": "+5491134863026",
-    "priceRange": "$$",
-    "description": "Yerba mate uruguaya seleccionada en Buenos Aires. Envío gratis en Villa Devoto, Villa del Parque y Villa Pueyrredón.",
-    "address": { "@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR" }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://yerbazo.com.ar/#web",
+        "name": "Yerbazo",
+        "alternateName": ["YERBAZO", "yerbazo.com.ar", "Yerbazo BA"],
+        "url": "https://yerbazo.com.ar/",
+        "inLanguage": "es-AR",
+        "publisher": { "@id": "https://yerbazo.com.ar/#tienda" }
+      },
+      {
+        "@type": "Store",
+        "@id": "https://yerbazo.com.ar/#tienda",
+        "name": "Yerbazo",
+        "slogan": "Tu combustible diario",
+        "image": "https://yerbazo.com.ar/img/og-logo.jpg",
+        "logo": "https://yerbazo.com.ar/img/og-logo.jpg",
+        "url": "https://yerbazo.com.ar/",
+        "telephone": "+5491134863026",
+        "priceRange": "$$",
+        "description": "Yerba uruguaya, mates, bombillas y materas en Buenos Aires. Envío gratis en Villa Devoto, Villa del Parque y Villa Pueyrredón.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Villa Devoto", "addressRegion": "Ciudad Autónoma de Buenos Aires", "addressCountry": "AR" },
+        "areaServed": ["Villa Devoto", "Villa del Parque", "Villa Pueyrredón", "Ciudad Autónoma de Buenos Aires"],
+        "paymentAccepted": "Mercado Pago, transferencia, efectivo, tarjeta",
+        "sameAs": ["https://www.instagram.com/yerbazo.ba/"]
+      }
+    ]
   }
   </script>
 
@@ -49,11 +75,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Estilos originales de la web + capa de mejoras -->
   <link rel="stylesheet" href="style.css?v=20261203_5">
-  <link rel="stylesheet" href="mejoras.css?v=17">
+  <link rel="stylesheet" href="mejoras.css?v=18">
   <link rel="stylesheet" href="producto.css?v=5">
 </head>
 <body>
-  <div style="position:fixed;bottom:8px;left:8px;z-index:99999;background:#c0392b;color:#fff;font:700 11px/1 Inter,sans-serif;padding:6px 9px;border-radius:6px;opacity:.85;pointer-events:none">PRUEBAS</div>
+<div style="position:fixed;bottom:8px;left:8px;z-index:99999;background:#c0392b;color:#fff;font:700 11px/1 Inter,sans-serif;padding:6px 9px;border-radius:6px;opacity:.85;pointer-events:none">PRUEBAS</div>
 
   <header class="header" id="main-header">
     <div class="top-bar">
@@ -98,7 +124,7 @@
   <section class="hero hero-compact" id="hero">
     <div class="container hero-container">
       <div class="hero-text">
-        <span class="eyebrow hero-eyebrow">Yerba uruguaya seleccionada</span>
+        <span class="eyebrow hero-eyebrow">Yerba uruguaya, mates y bombillas</span>
         <h1 class="hero-heading">El combustible diario que estabas buscando.</h1>
         <p class="hero-subtext">Las mejores yerbas uruguayas al precio justo. Armá tu pedido y te lo llevamos.</p>
 
@@ -168,18 +194,6 @@
 
       <div class="products-grid" id="products-grid"></div>
 
-      <!-- Próximamente: mide la demanda antes de comprar stock -->
-      <div class="coming-soon" id="coming-soon-mates">
-        <div class="coming-soon-text">
-          <span class="coming-soon-tag">Próximamente</span>
-          <h3>Mates y bombillas</h3>
-          <p>Estamos eligiendo los primeros modelos. Dejanos tu mensaje y sos de los primeros en enterarte.</p>
-        </div>
-        <a class="btn btn-dark" target="_blank" rel="noopener" href="https://wa.me/5491134863026?text=%C2%A1Hola%20Yerbazo!%20Avisame%20cuando%20lleguen%20los%20mates%20y%20bombillas%20%F0%9F%A7%89">
-          <i class="fa-brands fa-whatsapp" style="margin-right:8px;"></i>Avisame
-        </a>
-      </div>
-
       <div class="whatsapp-consult-bar">
         <div style="display:flex; align-items:center; gap:12px;">
           <i class="fa-brands fa-whatsapp" style="font-size:1.8rem; color:#25D366;"></i>
@@ -201,6 +215,23 @@
         </div>
         <div class="quiz-container" id="quiz-container"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- Categorías: links a las páginas propias de cada una (las lee Google) -->
+  <section class="cats" id="categorias">
+    <div class="container">
+      <h2 class="title-serif">Comprá por categoría</h2>
+      <ul class="cats-row">
+        <li><a href="yerba-uruguaya/index.html"><strong>Yerba uruguaya</strong><span>Canarias, Baldo, Rei Verde, Verdecita y más</span></a></li>
+        <li><a href="yerba-barata/index.html"><strong>Yerba barata</strong><span>Todas, ordenadas por precio por kilo</span></a></li>
+        <li><a href="mates/index.html"><strong>Mates</strong><span>Imperiales, camioneros y rancheros</span></a></li>
+        <li><a href="mates-torpedo/index.html"><strong>Mates torpedo</strong><span>De cuero, con virola cincelada</span></a></li>
+        <li><a href="bombillas/index.html"><strong>Bombillas</strong><span>De acero, alpaca y pico de loro</span></a></li>
+        <li><a href="bombillones/index.html"><strong>Bombillones</strong><span>Purinox y de alpaca y bronce</span></a></li>
+        <li><a href="materas/index.html"><strong>Materas</strong><span>De cuero, para termo y mate</span></a></li>
+        <li><a href="accesorios-mate/index.html"><strong>Accesorios</strong><span>Yerberas, reposa mate y picos</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -311,6 +342,7 @@
             <li><a href="#products">Colección</a></li>
             <li><a href="#quiz">¿Qué yerba elegir?</a></li>
             <li><a href="#envios">Envíos</a></li>
+            <li><a href="yerba-mate-villa-devoto/index.html">Yerba en Villa Devoto</a></li>
           </ul>
         </div>
 
@@ -337,7 +369,8 @@
   <!-- Mejoras de esta versión de prueba -->
   <script src="mejoras.js?v=22"></script>
   <!-- Página de detalle de producto -->
-  <script src="producto.js?v=9"></script>
+  <script src="paginas-producto.js?v=1"></script>
+  <script src="producto.js?v=10"></script>
   <!-- Autorreparación: si el navegador o la red trajeron mal el diseño o el motor
        de la tienda (por ejemplo, una copia vieja guardada), se vuelven a pedir con
        una dirección nueva para saltear cualquier caché. -->
