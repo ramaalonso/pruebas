@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://yerbazo.com.ar/sitemap.xml
+Disallow: /admin

@@ -1247,6 +1247,10 @@ function renderProducts() {
     });
   }
 
+  // Los productos sin stock van al final: arriba queda lo que se puede comprar.
+  const yzSinStock = g => Object.values(g.variants).every(v => v.stockStatus === 'sinstock');
+  filteredGroups = filteredGroups.filter(g => !yzSinStock(g)).concat(filteredGroups.filter(yzSinStock));
+
   const countDisplay = document.getElementById('catalog-count-display');
   if (countDisplay) countDisplay.textContent = `Mostrando ${filteredGroups.length} de ${allGroups.length} productos`;
 
